@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 8: Library Management System</title>
+    <title>Task 8: Hotel Management System</title>
     <link rel="manifest" href="../manifest.json" />
     <link rel="apple-touch-icon" href="../logo.jpg">
     <meta name="apple-mobile-web-app-status-bar" content="#aa7700">
@@ -42,6 +42,24 @@
         .story-section { background: #f0f8ff; border-left: 5px solid #3178c6; }
         .requirements { background: #e8f4fc; border-left: 5px solid #3498db; }
         .note-section { background: #fff3cd; border-left: 5px solid #ffc107; }
+        .danger-section {
+            background: #fff5f5;
+            border: 2px solid #e53e3e;
+            border-left: 8px solid #c53030;
+            color: #742a2a;
+        }
+        .danger-section h2 {
+            color: #9b2c2c;
+            border-bottom-color: #e53e3e;
+            font-size: 1.45rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .danger-section p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
         h2 { color: #2c3e50; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #3498db; }
         .story-section h2 { border-bottom-color: #3178c6; }
         .note-section h2 { border-bottom-color: #ffc107; }
@@ -86,9 +104,8 @@
     <div class="container">
         <a target="_blank" href="https://moonesmezher.com" class="coach">Moones Mezher</a>
         <header>
-            <h1 id="title">Task 8: Library Management System</h1>
-            <p class="subtitle" id="subtitle">Design the database from requirements, then implement it with Express and Mongoose — Lecture 21.</p>
-            <button class="language-toggle" id="languageToggle">العربية / English</button>
+            <h1 id="title">Task 8: Hotel Management System Design</h1>
+            <p class="subtitle" id="subtitle">System &amp; Database Design Document (Markdown) — No Code Implementation Required</p>
         </header>
 
         <div class="task-content" id="taskContent"></div>
@@ -101,11 +118,11 @@
                 <div class="timer-unit"><span class="timer-value" id="minutes">00</span><span class="timer-label" id="minutes-label">Minutes</span></div>
                 <div class="timer-unit"><span class="timer-value" id="seconds">00</span><span class="timer-label" id="seconds-label">Seconds</span></div>
             </div>
-            <p class="finish-date" id="finish-date">Finish by: May 26, 2026</p>
-            <p id="timer-message">Complete the task before the deadline!</p>
+            <p class="finish-date" id="finish-date">Finish by: Nov 14, 2026 (23:59:59)</p>
+            <p id="timer-message">Complete and submit your design document before the deadline!</p>
         </div>
 
-        <div class="thank-you" id="thankYou">"Thank you for your hard work and dedication. Your efforts are appreciated!"</div>
+        <div class="thank-you" id="thankYou">"Clear architecture and sound data modeling build scalable systems. Best of luck!"</div>
     </div>
 
     <div class="footer">
@@ -115,186 +132,110 @@
     <script src="../reg.js"></script>
     <script>
         const taskData = {
-            en: {
-                title: "Task 8: Library Management System",
-                subtitle: "Phase 1: document your MongoDB design from business features. Phase 2: Express + Mongoose API that implements every feature below. No authentication or authorization.",
-                sections: [{
-                    type: "story",
-                    title: "📚 The story: your design is the product",
-                    paragraphs: [
-                        "The city library hired your team to replace paper ledgers. They will not send you a finished database — only a list of what the system must do.",
-                        "Your first deliverable is a clear data model: collections, fields, and how they connect (data fields, relationship fields, and fields that solve business rules — as in Lecture 21).",
-                        "Your second deliverable is a working API: the same design expressed in Mongoose schemas and Express routes so staff can manage users, materials, loans, reservations, and reviews.",
-                        "For this task you are not building login screens, JWT, or role guards. User types (member, librarian, manager) exist in the data model for business meaning only; any route may be called with the correct IDs in the request body or URL."
+            title: "Task 8: Hotel Management System Design",
+            subtitle: "System & Database Design Document (Markdown) — No Code Implementation Required",
+            sections: [{
+                type: "story",
+                title: "🏨 The Story: Hotel Operations & Guest Bookings",
+                paragraphs: [
+                    "A boutique hotel accommodates diverse guests, operates multiple rooms, and employs a dedicated hospitality staff.",
+                    "Guests can book one or several rooms during their stay, and each room may be reserved by different guests across distinct, non-overlapping dates.",
+                    "Each reservation is monitored and processed by a designated employee, tracking full lifecycle: check-in, check-out, status, and total billing."
+                ]
+            }, {
+                type: "danger",
+                title: "🚨 STRICT POLICY: WITHOUT AI (NEVER USE AI)",
+                content: "<strong>The use of Artificial Intelligence (ChatGPT, Claude, Gemini, GitHub Copilot, or any AI tool) is STRICTLY FORBIDDEN.</strong><br><br>You must design the system, entities, schemas, relationships, and business rules entirely through your own critical thinking and understanding. Any submission generated or assisted by AI will be marked with a score of <strong>ZERO (0)</strong>. Rely only on your own brain and lecture concepts!"
+            }, {
+                type: "note",
+                title: "⚠️ Important Scope Notice",
+                content: "This task is strictly a System & Database Design deliverable. No code implementation, Express server, or database connection is required. The sole requirement is to write and submit a detailed Markdown design document (DATABASE_DESIGN.md or SYSTEM_DESIGN.md)."
+            }, {
+                type: "requirements",
+                title: "📝 System Entities & Specifications",
+                content: [{
+                    type: "list",
+                    title: "1. Guest Entity:",
+                    items: [
+                        "<strong>Full Name</strong>",
+                        "<strong>Email Address</strong> (Unique)",
+                        "<strong>Phone Number</strong>",
+                        "<strong>National ID / Passport Number</strong> (Unique)"
                     ]
                 }, {
-                    type: "note",
-                    title: "⚠️ Out of scope (do not implement)",
-                    content: "Authentication, registration/login endpoints, password hashing flows, JWT/session middleware, or role-based authorization. You may include a password field in the design document for future work, but do not build auth logic in this task."
-                }, {
-                    type: "requirements",
-                    title: "📝 Phase 1 — System & database design (written deliverable)",
-                    content: [{
-                        type: "list",
-                        title: "What to submit as design:",
-                        items: [
-                            "A <code>DATABASE_DESIGN.md</code> file (English or Arabic) linked from your README.",
-                            "Follow the approach in <a href=\"../lecture21.html\" target=\"_blank\" rel=\"noopener\">Lecture 21 — System design (example)</a>: actors, features, collections, relationships.",
-                            "For each collection, label fields as <strong>data</strong>, <strong>relationship</strong>, or <strong>problem-solving</strong>.",
-                            "Include a simple relationship diagram or bullet map (Restaurant-style example is food delivery; yours is library)."
-                        ]
-                    }, {
-                        type: "list",
-                        title: "System 1 — Library Management: features your database must support",
-                        items: [
-                            "<strong>User management</strong> — Types: member, librarian, manager. Shared data: name, email, phone, registeredAt, password (design only; not used for auth in code). Member-only: address, dateOfBirth, membershipNumber. Librarian-only: responsibleDepartment. Manager: same shared fields (extend in design if you add manager-specific rules).",
-                            "<strong>Books & library materials</strong> — Books: title, author, publisher, publicationYear, category (fiction, science, history, …), ISBN, totalCopies, availableCopies, coverImageUrl. Other materials in one logical collection with <code>materialType</code>: magazine (issueNumber, month, year), CD, map — plus shared fields where sensible.",
-                            "<strong>Loans (checkouts)</strong> — Links member, material, and librarian who recorded the loan. Fields: loanDate, dueDate, actualReturnDate (optional), status (active | returned | overdue | cancelled). Fines: finePerDay, totalFineAmount, paymentStatus (paid | unpaid). Business rules for overdue and fine calculation must be describable in your design.",
-                            "<strong>Reservations</strong> — Member reserves material that is not currently available. Fields: material, member, reservedAt, queuePriority, notifiedWhenAvailable, autoCancelAfter (duration or date rule).",
-                            "<strong>Ratings & reviews</strong> — Members rate materials 1–5 stars and optional review text. Rule: one review per member per material (enforce in API logic)."
-                        ]
-                    }, {
-                        type: "output",
-                        title: "Suggested collections (you may rename if consistent):",
-                        content: "Minimum set — adjust field names in your design doc:",
-                        example: `Users
-Materials  (materialType: book | magazine | cd | map)
-Loans
-Reservations
-Reviews`
-                    }]
-                }, {
-                    type: "requirements",
-                    title: "📝 Phase 2 — Implementation (Express + Mongoose + MongoDB)",
-                    content: [{
-                        type: "list",
-                        title: "Technical requirements:",
-                        items: [
-                            "Node.js project with <strong>Express</strong>, <strong>Mongoose</strong>, and <strong>MongoDB</strong> (local or Atlas).",
-                            "Organized structure: e.g. <code>src/models</code>, <code>src/routes</code>, <code>src/controllers</code> (or equivalent), <code>app.js</code>, <code>.env</code> with <code>MONGODB_URI</code> and <code>PORT</code>, <code>.gitignore</code>, <code>nodemon</code>.",
-                            "Mongoose schemas must match your <code>DATABASE_DESIGN.md</code>.",
-                            "REST-style API under <code>/api/v1/...</code> for resources you need (users, materials, loans, reservations, reviews).",
-                            "Implement business rules: e.g. decrease <code>availableCopies</code> on loan, increase on return; block duplicate reviews; compute or update overdue status and fines as described in your design.",
-                            "README: setup, env vars, how to run, link to design doc, example requests (Postman/Thunder Client)."
-                        ]
-                    }, {
-                        type: "list",
-                        title: "Submission:",
-                        items: [
-                            "Public GitHub repository with design file, source code, and README.",
-                            "Design and code must stay aligned — if you change the schema, update the design doc."
-                        ]
-                    }]
-                }, {
-                    type: "learning",
-                    title: "📚 Lecture alignment",
-                    content: [
-                        "Lecture 21: system design → collections; data vs relationship vs problem-solving fields.",
-                        "Relationships: one-to-many (member → loans), references between documents, avoid huge embedded trees.",
-                        "Mongoose: schemas, refs, populate where helpful, validation, timestamps."
+                    type: "list",
+                    title: "2. Room Entity:",
+                    items: [
+                        "<strong>Room Number</strong> (Unique, e.g. 101, 202)",
+                        "<strong>Room Type</strong> (Enum: Single, Double, Suite, Deluxe)",
+                        "<strong>Price per Night</strong>",
+                        "<strong>Maximum Capacity</strong>"
                     ]
-                }],
-                timer: {
-                    title: "Time Remaining to Complete Task",
-                    message: "Complete the task before the deadline. Official submissions are accepted only in the final six hours before the window closes.",
-                    days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds"
-                },
-                thankYou: "\"Thank you for your hard work and dedication. Your efforts are appreciated!\"",
-                buttonText: "العربية / English",
-                finishDate: "Finish by: May 26, 2026 (submissions: last 6 hours)"
+                }, {
+                    type: "list",
+                    title: "3. Employee Entity:",
+                    items: [
+                        "<strong>Full Name</strong>",
+                        "<strong>Job Title / Role</strong> (e.g. Receptionist, Manager, Supervisor)",
+                        "<strong>Phone Number</strong>"
+                    ]
+                }, {
+                    type: "list",
+                    title: "4. Booking Entity:",
+                    items: [
+                        "<strong>Booking Date</strong>",
+                        "<strong>Check-in Date</strong>",
+                        "<strong>Check-out Date</strong>",
+                        "<strong>Booking Status</strong> (Enum: Pending, Confirmed, CheckedIn, CheckedOut, Cancelled)",
+                        "<strong>Total Amount</strong> (Formula: nights &times; sum of room prices)"
+                    ]
+                }, {
+                    type: "list",
+                    title: "5. Core Relationships:",
+                    items: [
+                        "The hotel contains multiple rooms.",
+                        "A guest can place multiple bookings; each booking belongs to exactly one guest (1 : N).",
+                        "A booking can include multiple rooms; a room can appear in multiple bookings across non-overlapping periods (N : M).",
+                        "Each booking is monitored and handled by exactly one employee; an employee can manage multiple bookings (1 : N)."
+                    ]
+                }, {
+                    type: "output",
+                    title: "Primary Collections to Design:",
+                    content: "Define these 4 collections in your Markdown design document:",
+                    example: `Guests: (fullName, email, phone, nationalId)
+Rooms: (roomNumber, type, pricePerNight, maxCapacity, status)
+Employees: (fullName, role, phone)
+Bookings: (guestId, employeeId, rooms: [{room, pricePerNight}], bookingDate, checkInDate, checkOutDate, status, totalAmount)`
+                }]
+            }, {
+                type: "requirements",
+                title: "🛠️ Required Design Document Deliverables",
+                content: [{
+                    type: "list",
+                    title: "Your Markdown file must include:",
+                    items: [
+                        "<strong>System Overview:</strong> Brief description of business scope and workflow.",
+                        "<strong>Database Design &amp; Schemas:</strong> All 4 collections with field names, data types, constraints, and field classifications (Data, Relationship, Problem-Solving).",
+                        "<strong>Mongoose Schema Snippets:</strong> Code snippets defining each schema with Mongoose validation rules.",
+                        "<strong>Relationships &amp; ERD:</strong> Cardinality breakdown (1:N, N:M) with a visual Mermaid ERD diagram.",
+                        "<strong>Business Rules:</strong> Formula for stay nights, total amount calculation, and double-booking conflict prevention.",
+                        "<strong>Predicted REST APIs:</strong> Comprehensive table of predicted endpoints for Guests, Rooms, Employees, and Bookings.",
+                        "<strong>Planned Technology Stack:</strong> Required libraries and explanation for each choice.",
+                        "<strong>Recommended Project Architecture:</strong> Full clean MVC directory structure."
+                    ]
+                }]
+            }],
+            timer: {
+                title: "Time Remaining to Complete Task",
+                message: "Complete and submit your design document before the deadline!",
+                days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds"
             },
-            ar: {
-                title: "المهمة 8: نظام إدارة المكتبة",
-                subtitle: "المرحلة 1: توثيق تصميم MongoDB من المتطلبات. المرحلة 2: API بـ Express و Mongoose يطبّق كل الميزات أدناه. بدون مصادقة أو صلاحيات.",
-                sections: [{
-                    type: "story",
-                    title: "📚 القصة: التصميم هو المنتج الأول",
-                    paragraphs: [
-                        "مكتبة المدينة تعاقدت مع فريقك لاستبدال السجلات الورقية. لن يرسلوا قاعدة بيانات جاهزة — فقط قائمة بما يجب أن يفعله النظام.",
-                        "التسليم الأول: نموذج بيانات واضح — مجموعات، حقول، وعلاقات (حقول بيانات، علاقات، وحلول لقواعد العمل — كما في المحاضرة 21).",
-                        "التسليم الثاني: API يعمل — نفس التصميم في مخططات Mongoose ومسارات Express لإدارة المستخدمين والمواد والإعارات والحجوزات والتقييمات.",
-                        "في هذه المهمة لا تبنون تسجيل دخول أو JWT أو حراسة أدوار. أنواع المستخدم (عضو، أمين، مدير) موجودة في البيانات لمعنى العمل فقط؛ أي مسار يمكن استدعاؤه بالمعرفات الصحيحة في الطلب."
-                    ]
-                }, {
-                    type: "note",
-                    title: "⚠️ خارج النطاق (لا تنفّذ)",
-                    content: "المصادقة، مسارات تسجيل الدخول/التسجيل، تشفير كلمات المرور، middleware للجلسات أو JWT، أو التفويض حسب الدور. يمكن ذكر حقل كلمة المرور في وثيقة التصميم للمستقبل، دون بناء منطق auth في هذه المهمة."
-                }, {
-                    type: "requirements",
-                    title: "📝 المرحلة 1 — تصميم النظام وقاعدة البيانات (مستند مكتوب)",
-                    content: [{
-                        type: "list",
-                        title: "ماذا تسلّم كتصميم:",
-                        items: [
-                            "ملف <code>DATABASE_DESIGN.md</code> (عربي أو إنجليزي) مرتبط من README.",
-                            "اتبع أسلوب <a href=\"../lecture21.html\" target=\"_blank\" rel=\"noopener\">المحاضرة 21 — System design (example)</a>.",
-                            "لكل مجموعة صنّف الحقول: <strong>بيانات</strong>، <strong>علاقة</strong>، <strong>حل مشكلة</strong>.",
-                            "أضف مخطط علاقات مبسط أو قائمة واضحة."
-                        ]
-                    }, {
-                        type: "list",
-                        title: "النظام الأول: إدارة المكتبة — ميزات يجب أن تدعمها قاعدة البيانات",
-                        items: [
-                            "<strong>إدارة المستخدمين</strong> — أنواع: عضو، أمين مكتبة، مدير. مشترك: الاسم، البريد، الهاتف، تاريخ التسجيل، كلمة المرور (في التصميم فقط). للعضو: العنوان، تاريخ الميلاد، رقم العضوية. لأمين المكتبة: القسم المسؤول عنه.",
-                            "<strong>الكتب والمواد</strong> — كتاب: عنوان، مؤلف، ناشر، سنة النشر، تصنيف، ISBN، عدد النسخ الكلي والمتاح، صورة الغلاف. مواد أخرى في مجموعة منطقية مع <code>materialType</code>: مجلة (رقم إصدار، شهر، سنة)، قرص مدمج، خريطة.",
-                            "<strong>الإعارات</strong> — ربط بالعضو والمادة وأمين المكتبة المسجّل. تاريخ الإعارة، الاستحقاق، الإعادة الفعلية، الحالة (نشطة، منتهية، متأخرة، ملغاة). غرامات: قيمة اليوم، المبلغ الإجمالي، حالة الدفع.",
-                            "<strong>الحجوزات</strong> — عضو يحجز مادة غير متاحة: المادة، العضو، تاريخ الحجز، أولوية الانتظار، إشعار عند التوفر، إلغاء تلقائي بعد مدة.",
-                            "<strong>التقييم والمراجعات</strong> — 1–5 نجوم ونص اختياري؛ منع أكثر من تقييم لنفس العضو لنفس المادة."
-                        ]
-                    }, {
-                        type: "output",
-                        title: "مجموعات مقترحة:",
-                        content: "الحد الأدنى — يمكنك إعادة التسمية باتساق:",
-                        example: `Users
-Materials  (materialType: book | magazine | cd | map)
-Loans
-Reservations
-Reviews`
-                    }]
-                }, {
-                    type: "requirements",
-                    title: "📝 المرحلة 2 — التنفيذ (Express + Mongoose + MongoDB)",
-                    content: [{
-                        type: "list",
-                        title: "متطلبات تقنية:",
-                        items: [
-                            "مشروع Node.js مع <strong>Express</strong> و <strong>Mongoose</strong> و <strong>MongoDB</strong>.",
-                            "هيكل منظم: مثل <code>src/models</code> و <code>src/routes</code> و <code>src/controllers</code>، <code>app.js</code>، <code>.env</code> فيه <code>MONGODB_URI</code> و <code>PORT</code>، <code>.gitignore</code>، <code>nodemon</code>.",
-                            "مخططات Mongoose تطابق <code>DATABASE_DESIGN.md</code>.",
-                            "API تحت <code>/api/v1/...</code> للموارد المطلوبة.",
-                            "قواعد العمل: تقليل <code>availableCopies</code> عند الإعارة وزيادتها عند الإعادة؛ منع التقييم المكرر؛ حساب التأخير والغرامات حسب تصميمك.",
-                            "README: الإعداد، المتغيرات، التشغيل، رابط التصميم، أمثلة طلبات."
-                        ]
-                    }, {
-                        type: "list",
-                        title: "التسليم:",
-                        items: [
-                            "مستودع GitHub عام يحوي التصميم والشيفرة و README.",
-                            "يجب أن يبقى التصميم والكود متوافقين."
-                        ]
-                    }]
-                }, {
-                    type: "learning",
-                    title: "📚 الربط بالمحاضرة",
-                    content: [
-                        "المحاضرة 21: من متطلبات النظام إلى مجموعات MongoDB.",
-                        "العلاقات: واحد إلى كثير، مراجع بين الوثائق.",
-                        "Mongoose: مخططات، refs، populate، تحقق، timestamps."
-                    ]
-                }],
-                timer: {
-                    title: "الوقت المتبقي لإكمال المهمة",
-                    message: "أكمل المهمة قبل الموعد النهائي. يُقبل التسليم الرسمي فقط في الساعات الست الأخيرة قبل إغلاق النافذة.",
-                    days: "أيام", hours: "ساعات", minutes: "دقائق", seconds: "ثواني"
-                },
-                thankYou: "\"شكرًا لجهودك الجادة وتفانيك. نقدر جهودك!\"",
-                buttonText: "English / العربية",
-                finishDate: "الانتهاء بحلول: 26 مايو 2026 (التسليم: آخر 6 ساعات)"
-            }
+            thankYou: "\"Clear architecture and sound data modeling build scalable systems. Best of luck!\"",
+            finishDate: "Finish by: Nov 14, 2026 (23:59:59)"
         };
 
-        function renderContent(lang) {
-            const data = taskData[lang];
+        function renderContent() {
+            const data = taskData;
             const taskContent = document.getElementById('taskContent');
             document.getElementById('title').textContent = data.title;
             document.getElementById('subtitle').textContent = data.subtitle;
@@ -306,7 +247,6 @@ Reviews`
             document.getElementById('seconds-label').textContent = data.timer.seconds;
             document.getElementById('finish-date').textContent = data.finishDate;
             document.getElementById('thankYou').textContent = data.thankYou;
-            document.getElementById('languageToggle').textContent = data.buttonText;
             taskContent.innerHTML = '';
 
             data.sections.forEach(section => {
@@ -315,6 +255,7 @@ Reviews`
                 if (section.type === 'requirements') sectionEl.classList.add('requirements');
                 else if (section.type === 'story') sectionEl.classList.add('story-section');
                 else if (section.type === 'note') sectionEl.classList.add('note-section');
+                else if (section.type === 'danger') sectionEl.classList.add('danger-section');
 
                 const titleEl = document.createElement('h2');
                 titleEl.textContent = section.title;
@@ -327,9 +268,9 @@ Reviews`
                         p.style.marginBottom = '14px';
                         sectionEl.appendChild(p);
                     });
-                } else if (section.type === 'idea' || section.type === 'note') {
+                } else if (section.type === 'idea' || section.type === 'note' || section.type === 'danger') {
                     const contentEl = document.createElement('p');
-                    contentEl.textContent = section.content;
+                    contentEl.innerHTML = section.content;
                     sectionEl.appendChild(contentEl);
                 } else if (section.type === 'requirements') {
                     section.content.forEach(item => {
@@ -365,22 +306,13 @@ Reviews`
                 }
                 taskContent.appendChild(sectionEl);
             });
-
-            if (lang === 'ar') {
-                document.body.setAttribute('dir', 'rtl');
-                document.querySelectorAll('.section').forEach(s => { s.style.textAlign = 'right'; });
-            } else {
-                document.body.removeAttribute('dir');
-                document.querySelectorAll('.section').forEach(s => { s.style.textAlign = 'left'; });
-            }
         }
 
         function startCountdown() {
-            const countDownDate = new Date("May 26, 2026 23:59:59").getTime();
-            const countdown = setInterval(() => {
+            const countDownDate = new Date("Nov 14, 2026 23:59:59").getTime();
+            const updateTimer = () => {
                 const distance = countDownDate - Date.now();
                 if (distance < 0) {
-                    clearInterval(countdown);
                     ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '00');
                     return;
                 }
@@ -392,16 +324,15 @@ Reviews`
                 document.getElementById('hours').textContent = String(hours).padStart(2, '0');
                 document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
                 document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-            }, 1000);
+            };
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            renderContent('en');
+            renderContent();
             startCountdown();
-            document.getElementById('languageToggle').addEventListener('click', () => {
-                const currentLang = document.body.getAttribute('dir') === 'rtl' ? 'ar' : 'en';
-                renderContent(currentLang === 'en' ? 'ar' : 'en');
-            });
         });
     </script>
 </body>
