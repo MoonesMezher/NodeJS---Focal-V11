@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 9: Auth Mini API — JWT, Roles &amp; Security</title>
+    <title>Task 9: AutoVault</title>
     <link rel="manifest" href="../manifest.json" />
     <link rel="apple-touch-icon" href="../logo.jpg">
     <meta name="apple-mobile-web-app-status-bar" content="#aa7700">
@@ -42,6 +42,91 @@
         .story-section { background: #f0f8ff; border-left: 5px solid #3178c6; }
         .requirements { background: #e8f4fc; border-left: 5px solid #3498db; }
         .note-section { background: #fff3cd; border-left: 5px solid #ffc107; }
+        .video-section { background: #0b1329; color: #f8fafc; border-left: 5px solid #e50914; }
+        .video-section h2 { color: #f8fafc; border-bottom-color: #e50914; }
+        .video-card-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            margin: 18px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            background: #000;
+        }
+        .video-card-link:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 16px 36px rgba(229, 9, 20, 0.45);
+        }
+        .video-thumb-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+        }
+        .video-thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease, filter 0.3s ease;
+        }
+        .video-card-link:hover .video-thumb-img {
+            transform: scale(1.03);
+            filter: brightness(0.92);
+        }
+        .video-play-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.15) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+        }
+        .play-btn-circle {
+            width: 76px;
+            height: 76px;
+            background: rgba(229, 9, 20, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 25px rgba(229, 9, 20, 0.8), 0 4px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        .video-card-link:hover .play-btn-circle {
+            transform: scale(1.15);
+            background: #ff1a24;
+        }
+        .play-btn-circle svg {
+            margin-left: 4px;
+        }
+        .video-play-title {
+            color: #ffffff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+            letter-spacing: 0.02em;
+        }
+        .video-play-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            color: #f8fafc;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
         h2 { color: #2c3e50; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #3498db; }
         .story-section h2 { border-bottom-color: #3178c6; }
         .note-section h2 { border-bottom-color: #ffc107; }
@@ -50,8 +135,8 @@
         ul, ol { margin-left: 20px; margin-bottom: 15px; }
         li { margin-bottom: 8px; }
         .output-example {
-            background: #d4edda; border-left: 5px solid #28a745; padding: 15px; border-radius: 5px;
-            margin: 15px 0; font-family: monospace; white-space: pre; overflow: auto;
+            background: #1e293b; color: #f8fafc; border-left: 5px solid #38bdf8; padding: 15px; border-radius: 5px;
+            margin: 15px 0; font-family: 'Consolas', monospace; white-space: pre; overflow: auto;
             direction: ltr !important; text-align: left !important;
         }
         .timer-section {
@@ -85,8 +170,8 @@
     <div class="container">
         <a target="_blank" href="https://moonesmezher.com" class="coach">Moones Mezher</a>
         <header>
-            <h1 id="title">Task 9: Auth Mini API</h1>
-            <p class="subtitle" id="subtitle">Small Express API focused on authentication, authorization, and security middleware — Lectures 23–25.</p>
+            <h1 id="title">Task 9: AutoVault</h1>
+            <p class="subtitle" id="subtitle">Comprehensive Car Store backend with Auth, RBAC, Test Drives & Inventory Management</p>
             <button class="language-toggle" id="languageToggle">العربية / English</button>
         </header>
 
@@ -100,11 +185,11 @@
                 <div class="timer-unit"><span class="timer-value" id="minutes">00</span><span class="timer-label" id="minutes-label">Minutes</span></div>
                 <div class="timer-unit"><span class="timer-value" id="seconds">00</span><span class="timer-label" id="seconds-label">Seconds</span></div>
             </div>
-            <p class="finish-date" id="finish-date">Finish by: June 10, 2026</p>
-            <p id="timer-message">Complete the task before the deadline!</p>
+            <p class="finish-date" id="finish-date">Finish by: Dec 4, 2026 (23:59:59)</p>
+            <p id="timer-message">Build and submit your car store API project before the deadline!</p>
         </div>
 
-        <div class="thank-you" id="thankYou">"Thank you for your hard work and dedication. Your efforts are appreciated!"</div>
+        <div class="thank-you" id="thankYou">"Clean architecture, solid authentication, and structured APIs build scalable products. Best of luck!"</div>
     </div>
 
     <div class="footer">
@@ -115,270 +200,353 @@
     <script>
         const taskData = {
             en: {
-                title: "Task 9: Auth Mini API",
-                subtitle: "Practice Auth 1–3 only: JWT in cookies, argon2, role middleware, rate limiting, XSS protection, and express-validator — not a full business system.",
+                title: "Task 9: AutoVault",
+                subtitle: "Comprehensive Car Store backend project with Authentication, Role-Based Authorization, Test Drive Bookings & Showroom Management",
                 sections: [{
                     type: "story",
-                    title: "🔐 The goal: understand auth, not build a product",
+                    title: "🚗 The Story: AutoVault Car Dealership",
                     paragraphs: [
-                        "This task is intentionally small. You are not building a library, shop, or multi-module platform.",
-                        "You are building a minimal Express + MongoDB API whose only job is to let you practice what you covered in Lectures 23, 24, and 25: sign users up, log them in, protect routes, and harden the server.",
-                        "If you can explain each middleware and test each endpoint in Postman or Thunder Client, you have succeeded."
+                        "<strong>AutoVault</strong> is a modern car showroom and online dealership platform.",
+                        "The application enables customers to browse high-performance, electric, and luxury vehicles, filter cars across multiple criteria (brand, price, transmission, condition), and view detailed car specifications.",
+                        "Registered users can book test-drive appointments for their favorite vehicles, track their request status, and manage their account profile.",
+                        "Showroom Administrators (role: <code>admin</code>) have full administrative control to manage the vehicle catalog, review test-drive requests, track inventory statistics, and update vehicle availability."
                     ]
                 }, {
+                    type: "video",
+                    title: "📺 Visual Reference & Inspiration Video",
+                    paragraphs: [
+                        "Click the video card below to watch the project video on YouTube:"
+                    ],
+                    videoHtml: '<a href="https://youtu.be/dmVTOw3S2aE" target="_blank" rel="noopener noreferrer" class="video-card-link">' +
+                        '<div class="video-thumb-container">' +
+                        '<img src="./task9-video.jpg" alt="AutoVault Car Store - Full Backend Node.js Express MongoDB" class="video-thumb-img">' +
+                        '<div class="video-play-overlay">' +
+                        '<div class="play-btn-circle"><svg viewBox="0 0 24 24" width="38" height="38" fill="white"><path d="M8 5v14l11-7z"/></svg></div>' +
+                        '<div class="video-play-title">Watch Project Walkthrough on YouTube</div>' +
+                        '<div class="video-play-badge">▶ https://youtu.be/dmVTOw3S2aE</div>' +
+                        '</div></div></a>'
+                }, {
                     type: "note",
-                    title: "📚 Lecture alignment",
-                    content: "Map your work to: <a href=\"../lecture23.html\" target=\"_blank\" rel=\"noopener\">Lecture 23 — Auth 1: Authentication, Authorization, JWT</a> · <a href=\"../lecture24.html\" target=\"_blank\" rel=\"noopener\">Lecture 24 — Auth 2: Role middlewares, cookies, rate limiter</a> · <a href=\"../lecture25.html\" target=\"_blank\" rel=\"noopener\">Lecture 25 — Auth 3: XSS, express-validator</a>."
+                    title: "💡 Architecture Balance Note",
+                    content: "While this task covers a complete car store ecosystem (Cars, Users, Test Drives, Admin Stats), keep your code clean, readable, and modular following the standard <strong>MVC Pattern</strong>. Focus on clean controllers, clear route separation, secure authentication, and proper error handling."
                 }, {
                     type: "requirements",
-                    title: "📝 What to build (minimum scope)",
+                    title: "📝 Core Data Models (Mongoose Schemas)",
                     content: [{
                         type: "list",
-                        title: "User model (MongoDB + Mongoose):",
+                        title: "1. User Model (users):",
                         items: [
-                            "Fields: <code>name</code>, <code>email</code> (unique), <code>password</code> (never return in JSON), <code>role</code> (<code>user</code> | <code>admin</code>), optional <code>createdAt</code>.",
-                            "On signup: hash password with <strong>argon2</strong> before save.",
-                            "Seed or document one admin user for testing (e.g. via script or manual insert with hashed password)."
+                            "<code>name</code> (String, required, trimmed)",
+                            "<code>email</code> (String, required, unique, lowercase, trimmed)",
+                            "<code>password</code> (String, required, minlength: 6, hashed with bcrypt or argon2 before saving)",
+                            "<code>role</code> (String, enum: ['user', 'admin'], default: 'user')",
+                            "<code>phone</code> (String, optional, trimmed)",
+                            "<code>avatar</code> (String, optional image URL)",
+                            "<code>createdAt</code> / <code>updatedAt</code> (timestamps)"
                         ]
                     }, {
                         type: "list",
-                        title: "Auth endpoints (prefix e.g. <code>/api/v1/auth</code>):",
+                        title: "2. Car Model (cars):",
                         items: [
-                            "<code>POST /signup</code> — register; validate body; return safe user object (no password).",
-                            "<code>POST /login</code> — verify email + password with argon2; issue JWT <strong>access token</strong>; store it in an <strong>httpOnly cookie</strong> (not only in JSON body).",
-                            "<code>POST /logout</code> — clear the auth cookie.",
-                            "<code>GET /profile</code> — protected; return current user from token/cookie."
+                            "<code>brand</code> (String, required, e.g. 'Toyota', 'BMW', 'Mercedes', 'Porsche')",
+                            "<code>model</code> (String, required, e.g. 'Supra GR', 'M4 Competition', 'C300')",
+                            "<code>year</code> (Number, required, min: 1990)",
+                            "<code>price</code> (Number, required, min: 0)",
+                            "<code>mileage</code> (Number, required, min: 0, in KM)",
+                            "<code>fuelType</code> (String, enum: ['Petrol', 'Diesel', 'Hybrid', 'Electric'], default: 'Petrol')",
+                            "<code>transmission</code> (String, enum: ['Automatic', 'Manual'], default: 'Automatic')",
+                            "<code>condition</code> (String, enum: ['New', 'Used'], default: 'New')",
+                            "<code>color</code> (String, optional, e.g. 'Obsidian Black', 'Chalk White')",
+                            "<code>isAvailable</code> (Boolean, default: true)",
+                            "<code>isFeatured</code> (Boolean, default: false — for homepage showcase)",
+                            "<code>images</code> (Array of Strings / image URLs)",
+                            "<code>description</code> (String, optional)",
+                            "<code>specifications</code> (Object: <code>{ engine: String, horsepower: Number, seats: Number }</code>)",
+                            "<code>createdBy</code> (ObjectId, ref: 'User')"
                         ]
                     }, {
                         type: "list",
-                        title: "JWT & cookies:",
+                        title: "3. Test Drive Booking Model (testDrives):",
                         items: [
-                            "Sign access token with <code>jsonwebtoken</code> (or equivalent); payload at least <code>userId</code> and <code>role</code>.",
-                            "Use <code>cookie-parser</code>; set cookie on login (httpOnly, secure in production, sameSite as appropriate).",
-                            "Auth middleware reads token from cookie, verifies JWT, attaches user to <code>req</code> (e.g. <code>req.user</code>)."
-                        ]
-                    }, {
-                        type: "list",
-                        title: "Controllers (required — routes stay thin):",
-                        items: [
-                            "Put request/response logic in <strong>controllers</strong>, not inside route files. Routes only wire middleware + controller method.",
-                            "<code>src/controllers/auth.controller.js</code> — signup, login, logout, profile handlers.",
-                            "<code>src/controllers/protected.controller.js</code> (or split <code>user.controller.js</code> + <code>admin.controller.js</code>) — handlers for the 5 role-aware APIs below."
-                        ]
-                    }, {
-                        type: "list",
-                        title: "Role middleware + 5 protected APIs:",
-                        items: [
-                            "After <code>protect</code> (auth) middleware, use <strong>role middleware</strong> (e.g. <code>restrictTo('admin')</code>) where needed.",
-                            "Implement <strong>exactly 5 protected endpoints</strong> (plus auth routes above). Return simple JSON — no real business domain:",
-                            "<code>GET /api/v1/me/welcome</code> — any authenticated user (<code>user</code> or <code>admin</code>).",
-                            "<code>GET /api/v1/me/account-summary</code> — any authenticated user (fake summary object).",
-                            "<code>GET /api/v1/admin/overview</code> — <strong>admin only</strong> (e.g. fake counts).",
-                            "<code>GET /api/v1/admin/users</code> — <strong>admin only</strong> (list users without passwords).",
-                            "<code>DELETE /api/v1/admin/users/:id</code> — <strong>admin only</strong>; validate <code>:id</code> with express-validator; prevent deleting yourself if you wish.",
-                            "Test matrix: <code>user</code> gets 200 on the two <code>/me/*</code> routes and <strong>403</strong> on the three <code>/admin/*</code> routes; <code>admin</code> gets 200 on all five."
-                        ]
-                    }, {
-                        type: "list",
-                        title: "Security & validation (required):",
-                        items: [
-                            "<strong>XSS protection</strong> — use middleware such as <code>xss-clean</code> or <code>xss</code> (as in lecture) to sanitize user input.",
-                            "<strong>Rate limiter</strong> — apply to auth routes (login/signup) with <code>express-rate-limit</code> (stricter limit on login).",
-                            "<strong>express-validator</strong> — validate <strong>all</strong> <code>req.body</code> and <code>req.params</code> on auth routes (email format, password min length, name rules, etc.); centralize validation chains and return 400 with clear errors."
-                        ]
-                    }, {
-                        type: "output",
-                        title: "Suggested folder layout (keep it small):",
-                        content: "No large src tree required — stay readable:",
-                        example: `auth-mini-api/
-├── app.js
-├── .env          (PORT, MONGODB_URI, JWT_SECRET, JWT_EXPIRES_IN)
-├── .env.example
-├── .gitignore
-├── package.json
-└── src/
-    ├── models/User.js
-    ├── controllers/
-    │   ├── auth.controller.js       ← signup, login, logout, profile
-    │   └── protected.controller.js  ← 5 role-aware handlers
-    ├── middlewares/
-    │   ├── auth.js                  ← protect (JWT from cookie)
-    │   ├── role.js                  ← restrictTo(...)
-    │   └── validate.js              ← express-validator chains
-    └── routes/
-        ├── auth.routes.js           ← wires validators + auth.controller
-        └── protected.routes.js      ← wires protect, role, protected.controller`
-                    }, {
-                        type: "list",
-                        title: "Out of scope (do not overbuild):",
-                        items: [
-                            "No refresh tokens, OAuth, email verification, or password-reset flows unless you finish early.",
-                            "No large CRUD domains (books, orders, etc.).",
-                            "No frontend — API tests only."
-                        ]
-                    }, {
-                        type: "list",
-                        title: "Submission:",
-                        items: [
-                            "Public GitHub repo with README: env vars, how to test auth + all 5 protected routes in Postman (include sending cookies), and a small table of which role can access which route.",
-                            "Short note in README: which lecture topic each file/middleware demonstrates."
+                            "<code>userId</code> (ObjectId, ref: 'User', required)",
+                            "<code>carId</code> (ObjectId, ref: 'Car', required)",
+                            "<code>requestedDate</code> (Date, required)",
+                            "<code>status</code> (String, enum: ['Pending', 'Approved', 'Completed', 'Cancelled'], default: 'Pending')",
+                            "<code>notes</code> (String, optional)",
+                            "<code>createdAt</code> / <code>updatedAt</code> (timestamps)"
                         ]
                     }]
                 }, {
+                    type: "requirements",
+                    title: "🌐 Complete API Endpoints Specification",
+                    content: [{
+                        type: "list",
+                        title: "1. Authentication Endpoints (/api/auth):",
+                        items: [
+                            "<code>POST /api/auth/signup</code> — Register new account with hashed password.",
+                            "<code>POST /api/auth/login</code> — Verify credentials; generate and return JWT token.",
+                            "<code>POST /api/auth/logout</code> — Clear authentication token or cookie.",
+                            "<code>GET /api/auth/profile</code> — <em>(Protected)</em> Return logged-in user profile details.",
+                            "<code>PUT /api/auth/profile</code> — <em>(Protected)</em> Update personal profile (name, phone, avatar)."
+                        ]
+                    }, {
+                        type: "list",
+                        title: "2. Car Inventory Endpoints (/api/cars):",
+                        items: [
+                            "<code>GET /api/cars</code> — <em>Public</em>: List all cars with rich query filtering (<code>?brand=&condition=&fuelType=&minPrice=&maxPrice=</code>), search keyword (<code>?search=</code>), sorting (<code>?sort=price_asc|price_desc|newest</code>), and pagination (<code>?page=1&limit=9</code>).",
+                            "<code>GET /api/cars/featured</code> — <em>Public</em>: Retrieve cars flagged with <code>isFeatured: true</code>.",
+                            "<code>GET /api/cars/:id</code> — <em>Public</em>: Retrieve complete car details populated with creator info.",
+                            "<code>POST /api/cars</code> — <em>Protected (Admin only)</em>: Add a new vehicle to inventory.",
+                            "<code>PUT /api/cars/:id</code> — <em>Protected (Admin only)</em>: Update vehicle specifications, pricing, or status.",
+                            "<code>DELETE /api/cars/:id</code> — <em>Protected (Admin only)</em>: Remove vehicle from inventory.",
+                            "<code>PATCH /api/cars/:id/availability</code> — <em>Protected (Admin only)</em>: Toggle car availability (Available / Sold)."
+                        ]
+                    }, {
+                        type: "list",
+                        title: "3. Test Drive Booking Endpoints (/api/test-drives):",
+                        items: [
+                            "<code>POST /api/test-drives</code> — <em>Protected (Customer)</em>: Book a test-drive appointment for a specific car.",
+                            "<code>GET /api/test-drives/my</code> — <em>Protected (Customer)</em>: View my booked test drives.",
+                            "<code>GET /api/test-drives</code> — <em>Protected (Admin only)</em>: View all customer test drive requests with populated User and Car details.",
+                            "<code>PATCH /api/test-drives/:id/status</code> — <em>Protected (Admin only)</em>: Update booking status (e.g., Approve, Cancel, Complete)."
+                        ]
+                    }, {
+                        type: "list",
+                        title: "4. Admin Dashboard Endpoints (/api/admin):",
+                        items: [
+                            "<code>GET /api/admin/stats</code> — <em>Protected (Admin only)</em>: Dashboard summary counts (total cars in stock, total registered users, total pending test-drive appointments).",
+                            "<code>GET /api/admin/users</code> — <em>Protected (Admin only)</em>: List all registered customers."
+                        ]
+                    }, {
+                        type: "list",
+                        title: "5. Essential Middlewares:",
+                        items: [
+                            "<strong>authenticate (protect)</strong>: Extracts and verifies JWT from <code>Authorization: Bearer &lt;token&gt;</code> header or cookie, attaching user to <code>req.user</code>.",
+                            "<strong>authorize (role restriction)</strong>: Ensures user has required permissions (e.g. <code>authorize('admin')</code> returns 403 Forbidden for non-admins).",
+                            "<strong>errorHandler</strong>: Centralized error handling returning structured JSON error payloads."
+                        ]
+                    }, {
+                        type: "output",
+                        title: "Recommended Clean Folder Architecture (MVC):",
+                        content: "Standard, modular project structure:",
+                        example: `car-store-api/
+├── src/
+│   ├── config/
+│   │   └── db.js
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Car.js
+│   │   └── TestDrive.js
+│   ├── controllers/
+│   │   ├── auth.controller.js
+│   │   ├── car.controller.js
+│   │   ├── testDrive.controller.js
+│   │   └── admin.controller.js
+│   ├── routes/
+│   │   ├── auth.routes.js
+│   │   ├── car.routes.js
+│   │   ├── testDrive.routes.js
+│   │   └── admin.routes.js
+│   ├── middlewares/
+│   │   ├── auth.middleware.js
+│   │   └── errorHandler.js
+│   ├── utils/
+│   │   └── asyncHandler.js
+│   └── app.js
+├── .env
+├── .env.example
+├── .gitignore
+├── seed.js            (Optional script to populate initial cars & admin)
+├── package.json
+└── README.md`
+                    }]
+                }, {
                     type: "learning",
-                    title: "✅ Checklist before you submit",
+                    title: "✅ Submission Checklist",
                     content: [
-                        "Signup hashes with argon2; login compares with argon2.verify.",
-                        "JWT sent via httpOnly cookie; logout clears cookie.",
-                        "Profile fails without valid cookie/token.",
-                        "All 5 protected routes behave correctly: user → 403 on admin routes; admin → 200 on all five.",
-                        "Controllers exist; route files only delegate to controllers.",
-                        "Rate limit triggers after repeated login attempts.",
-                        "Invalid body returns 400 with validator messages.",
-                        "XSS middleware is registered globally or on JSON routes."
+                        "Public GitHub repository containing complete source code.",
+                        "Comprehensive README.md explaining setup instructions, environment variables, and endpoint details.",
+                        "Postman or Thunder Client collection (or screenshots) demonstrating: Signup, Login, Public Car Catalog filtering, Customer Test Drive Booking, and Admin Car Management."
                     ]
                 }],
                 timer: {
                     title: "Time Remaining to Complete Task",
-                    message: "Complete the task before the deadline. Official submissions are accepted only in the final six hours before the window closes.",
+                    message: "Complete the task before the deadline! Official submissions are accepted before the timer expires.",
                     days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds"
                 },
-                thankYou: "\"Thank you for your hard work and dedication. Your efforts are appreciated!\"",
+                thankYou: "\"Clean architecture, solid authentication, and structured APIs build scalable products. Best of luck!\"",
                 buttonText: "العربية / English",
-                finishDate: "Finish by: June 10, 2026 (submissions: last 6 hours)"
+                finishDate: "Finish by: Dec 4, 2026 (23:59:59)"
             },
             ar: {
-                title: "المهمة 9: Auth Mini API",
-                subtitle: "API صغير بـ Express يركّز على المصادقة والتفويض والأمان — المحاضرات 23–25 فقط، وليس نظاماً تجارياً كاملاً.",
+                title: "المهمة 9: AutoVault",
+                subtitle: "مشروع متكامل لمعرض سيارات بـ Express و MongoDB مع المصادقة، الصلاحيات حسب الدور، حجز تجارب القيادة وإدارة المخزون",
                 sections: [{
                     type: "story",
-                    title: "🔐 الهدف: فهم الـ Auth وليس بناء منتج",
+                    title: "🚗 القصة: منصة معرض سيارات AutoVault",
                     paragraphs: [
-                        "هذه المهمة صغيرة عمداً. لا تبنون مكتبة أو متجراً أو منصة بعشرات الوحدات.",
-                        "تبنون API بسيطاً بـ Express و MongoDB مهمته الوحيدة ممارسة ما في المحاضرات 23 و 24 و 25: تسجيل، دخول، حماية مسارات، وتقوية الخادم.",
-                        "إن استطعت شرح كل middleware واختبار كل endpoint في Postman أو Thunder Client، فقد نجحت."
+                        "<strong>AutoVault</strong> هي منصة حديثة لمعرض ووكالة بيع سيارات فاخرة وحديثة.",
+                        "يتيح النظام للزوار والعملاء تصفح السيارات المعروضة، والبحث والفلترة عبر معايير متعددة (الشركة المصنعة، السعر، ناقل الحركة، حالة السيارة جديدة أم مستعملة)، واستعراض المواصفات الدقيقة.",
+                        "يستطيع المستخدم المسجّل حجز موعد تجربة قيادة (Test Drive) للسيارة التي تعجبه، ومتابعة حالة طلبه، وإدارة ملفه الشخصي.",
+                        "يمتلك مدير المعرض (دور <code>admin</code>) لوحة تحكم كاملة لإضافة سيارات جديدة، تحديث الأسعار والمواصفات، إدارة طلبات تجربة القيادة، ومتابعة إحصائيات المعرض."
                     ]
                 }, {
+                    type: "video",
+                    title: "📺 فيديو توضيحي واستلهام بصري للمشروع",
+                    paragraphs: [
+                        "اضغط على بطاقة الفيديو أدناه لمشاهدة الشرح الكامل والتطبيقي مباشرة على YouTube:"
+                    ],
+                    videoHtml: '<a href="https://youtu.be/dmVTOw3S2aE" target="_blank" rel="noopener noreferrer" class="video-card-link">' +
+                        '<div class="video-thumb-container">' +
+                        '<img src="./task9-video.jpg" alt="شرح مشروع متجر السيارات - Node.js Express MongoDB" class="video-thumb-img">' +
+                        '<div class="video-play-overlay">' +
+                        '<div class="play-btn-circle"><svg viewBox="0 0 24 24" width="38" height="38" fill="white"><path d="M8 5v14l11-7z"/></svg></div>' +
+                        '<div class="video-play-title">مشاهدة فيديو الشرح الكامل على YouTube</div>' +
+                        '<div class="video-play-badge">▶ https://youtu.be/dmVTOw3S2aE</div>' +
+                        '</div></div></a>'
+                }, {
                     type: "note",
-                    title: "📚 الربط بالمحاضرات",
-                    content: "<a href=\"../lecture23.html\" target=\"_blank\" rel=\"noopener\">المحاضرة 23 — Auth 1: المصادقة والتفويض و JWT</a> · <a href=\"../lecture24.html\" target=\"_blank\" rel=\"noopener\">المحاضرة 24 — Auth 2: الأدوار والكوكيز و rate limiter</a> · <a href=\"../lecture25.html\" target=\"_blank\" rel=\"noopener\">المحاضرة 25 — Auth 3: XSS و express-validator</a>."
+                    title: "💡 توجيه معماري للمشروع",
+                    content: "المشروع يغطي دورة عمل كاملة لمتجر سيارات (السيارات، المستخدمين، تجارب القيادة، إحصائيات الإدارة)، احرص على بقاء الكود نظيفاً ومنظماً وفق نمط <strong>MVC</strong> مع فصل الـ Controllers والـ Routes واستخدام Middleware مركزي للأخطاء والمصادقة."
                 }, {
                     type: "requirements",
-                    title: "📝 ماذا تبني (نطاق أدنى)",
+                    title: "📝 نماذج البيانات الأساسية (Mongoose Schemas)",
                     content: [{
                         type: "list",
-                        title: "نموذج User (MongoDB + Mongoose):",
+                        title: "1. نموذج المستخدم (User):",
                         items: [
-                            "حقول: <code>name</code>، <code>email</code> (فريد)، <code>password</code> (لا يُرجع في JSON)، <code>role</code> (<code>user</code> | <code>admin</code>)، واختياري <code>createdAt</code>.",
-                            "عند التسجيل: تشفير كلمة المرور بـ <strong>argon2</strong> قبل الحفظ.",
-                            "أضف مستخدم admin للاختبار (سكربت أو إدخال يدوي بكلمة مرور مشفّرة)."
+                            "<code>name</code> (اسم المستخدم)",
+                            "<code>email</code> (البريد الإلكتروني - فريد)",
+                            "<code>password</code> (كلمة المرور مشفرة قبل الحفظ بـ bcrypt أو argon2)",
+                            "<code>role</code> (الدور: <code>user</code> أو <code>admin</code>)",
+                            "<code>phone</code> (رقم الهاتف - اختياري)",
+                            "<code>avatar</code> (صورة الملف الشخصي)",
+                            "<code>createdAt</code> / <code>updatedAt</code> (timestamps)"
                         ]
                     }, {
                         type: "list",
-                        title: "مسارات Auth (مثلاً <code>/api/v1/auth</code>):",
+                        title: "2. نموذج السيارة (Car):",
                         items: [
-                            "<code>POST /signup</code> — تسجيل مع تحقق من الجسم.",
-                            "<code>POST /login</code> — التحقق بـ argon2؛ إصدار JWT كـ <strong>access token</strong>؛ حفظه في <strong>كوكي httpOnly</strong>.",
-                            "<code>POST /logout</code> — مسح كوكي المصادقة.",
-                            "<code>GET /profile</code> — محمي؛ إرجاع المستخدم الحالي من الكوكي/التوكن."
+                            "<code>brand</code> (الشركة المصنعة، مثل: Toyota, BMW, Mercedes, Porsche)",
+                            "<code>model</code> (الموديل، مثل: Supra GR, M4, C300)",
+                            "<code>year</code> (سنة الصنع)",
+                            "<code>price</code> (السعر بالدولار)",
+                            "<code>mileage</code> (المسافة المقطوعة بالكيلومتر)",
+                            "<code>fuelType</code> (نوع الوقود: بنزين، ديزل، هايبرد، كهرباء)",
+                            "<code>transmission</code> (ناقل الحركة: أوتوماتيك أو عادي)",
+                            "<code>condition</code> (الحالة: جديدة New أو مستعملة Used)",
+                            "<code>color</code> (اللون)",
+                            "<code>isAvailable</code> (حالة التوفر - افتراضياً true)",
+                            "<code>isFeatured</code> (سيارة مميزة تظهر في الصفحة الرئيسية)",
+                            "<code>images</code> (مصفوفة روابط صور السيارة)",
+                            "<code>description</code> (وصف ومميزات السيارة)",
+                            "<code>specifications</code> (كائن مواصفات: المحرك، قوة الأحصنة، عدد المقاعد)",
+                            "<code>createdBy</code> (معرف المستخدم/المدير الذي أضاف السيارة)"
                         ]
                     }, {
                         type: "list",
-                        title: "JWT والكوكيز:",
+                        title: "3. نموذج حجز تجربة القيادة (TestDrive):",
                         items: [
-                            "توقيع التوكن بـ <code>jsonwebtoken</code>؛ الحمولة على الأقل <code>userId</code> و <code>role</code>.",
-                            "<code>cookie-parser</code>؛ ضبط الكوكي عند login (httpOnly، secure في الإنتاج، sameSite مناسب).",
-                            "middleware يقرأ التوكن من الكوكي ويضيف المستخدم إلى <code>req.user</code>."
-                        ]
-                    }, {
-                        type: "list",
-                        title: "Controllers (مطلوب — المسارات رفيعة):",
-                        items: [
-                            "منطق الطلب/الاستجابة في <strong>controllers</strong> وليس داخل ملفات المسارات.",
-                            "<code>src/controllers/auth.controller.js</code> — signup, login, logout, profile.",
-                            "<code>src/controllers/protected.controller.js</code> (أو فصل user + admin) — معالجات الـ 5 APIs أدناه."
-                        ]
-                    }, {
-                        type: "list",
-                        title: "middleware الأدوار + 5 APIs محمية:",
-                        items: [
-                            "بعد <code>protect</code> استخدم <strong>middleware للدور</strong> (مثل <code>restrictTo('admin')</code>) حيث يلزم.",
-                            "نفّذ <strong>5 endpoints محمية بالضبط</strong> (بالإضافة لمسارات auth)، JSON بسيط:",
-                            "<code>GET /api/v1/me/welcome</code> — أي مستخدم مسجّل.",
-                            "<code>GET /api/v1/me/account-summary</code> — أي مستخدم مسجّل.",
-                            "<code>GET /api/v1/admin/overview</code> — <strong>admin فقط</strong>.",
-                            "<code>GET /api/v1/admin/users</code> — <strong>admin فقط</strong>.",
-                            "<code>DELETE /api/v1/admin/users/:id</code> — <strong>admin فقط</strong> + تحقق من <code>:id</code>.",
-                            "اختبر: <code>user</code> يحصل 200 على <code>/me/*</code> و 403 على <code>/admin/*</code>؛ <code>admin</code> يحصل 200 على الخمسة."
-                        ]
-                    }, {
-                        type: "list",
-                        title: "الأمان والتحقق (مطلوب):",
-                        items: [
-                            "<strong>حماية XSS</strong> — middleware مثل <code>xss-clean</code> أو <code>xss</code>.",
-                            "<strong>Rate limiter</strong> — على مسارات login/signup بـ <code>express-rate-limit</code> (حد أشد على login).",
-                            "<strong>express-validator</strong> — تحقق من كل <code>req.body</code> و <code>req.params</code> في مسارات auth؛ إرجاع 400 برسائل واضحة."
-                        ]
-                    }, {
-                        type: "output",
-                        title: "هيكل مقترح (صغير):",
-                        content: "ابقَ على هيكل بسيط:",
-                        example: `auth-mini-api/
-├── app.js
-├── .env
-├── .env.example
-├── .gitignore
-├── package.json
-└── src/
-    ├── models/User.js
-    ├── controllers/
-    │   ├── auth.controller.js
-    │   └── protected.controller.js
-    ├── middlewares/
-    │   ├── auth.js
-    │   ├── role.js
-    │   └── validate.js
-    └── routes/
-        ├── auth.routes.js
-        └── protected.routes.js`
-                    }, {
-                        type: "list",
-                        title: "خارج النطاق:",
-                        items: [
-                            "بدون refresh token أو OAuth أو إعادة تعيين كلمة مرور (إلا إن أنهيت مبكراً).",
-                            "بدون CRUD كبير لمجالات أخرى.",
-                            "بدون واجهة أمامية — اختبار API فقط."
-                        ]
-                    }, {
-                        type: "list",
-                        title: "التسليم:",
-                        items: [
-                            "مستودع GitHub عام + README (المتغيرات، اختبار الكوكيز في Postman).",
-                            "ملاحظة قصيرة: أي موضوع محاضرة يوضحه كل middleware."
+                            "<code>userId</code> (معرف المستخدم صاحب الطلب)",
+                            "<code>carId</code> (معرف السيارة المطلوبة)",
+                            "<code>requestedDate</code> (تاريخ ووقت الموعد المطلوب)",
+                            "<code>status</code> (حالة الطلب: Pending, Approved, Completed, Cancelled)",
+                            "<code>notes</code> (ملاحظات المستخدم)",
+                            "<code>createdAt</code> / <code>updatedAt</code> (timestamps)"
                         ]
                     }]
                 }, {
+                    type: "requirements",
+                    title: "🌐 تفاصيل المسارات والواجهات البرمجية (APIs)",
+                    content: [{
+                        type: "list",
+                        title: "1. مسارات المصادقة (/api/auth):",
+                        items: [
+                            "<code>POST /api/auth/signup</code> — إنشاء حساب جديد مع تشفير كلمة المرور.",
+                            "<code>POST /api/auth/login</code> — تسجيل الدخول والتحقق وإرجاع توكن JWT.",
+                            "<code>POST /api/auth/logout</code> — تسجيل الخروج.",
+                            "<code>GET /api/auth/profile</code> — مسار محمي لاسترجاع بيانات المستخدم الحالي.",
+                            "<code>PUT /api/auth/profile</code> — مسار محمي لتحديث الاسم ورقم الهاتف والصورة."
+                        ]
+                    }, {
+                        type: "list",
+                        title: "2. مسارات السيارات والمعرض (/api/cars):",
+                        items: [
+                            "<code>GET /api/cars</code> — <em>عام للجميع</em>: استعراض السيارات مع فلترة متقدمة (الماركة، الحالة، السعر)، البحث بالاسم، الترتيب (حسب السعر أو الأحدث)، والتصفح بالصفحات (Pagination).",
+                            "<code>GET /api/cars/featured</code> — <em>عام</em>: استرجاع السيارات المميزة للصفحة الأولى.",
+                            "<code>GET /api/cars/:id</code> — <em>عام</em>: استعراض تفاصيل سيارة محددة.",
+                            "<code>POST /api/cars</code> — <em>خاص بالمدير (Admin)</em>: إضافة سيارة جديدة للمعرض.",
+                            "<code>PUT /api/cars/:id</code> — <em>خاص بالمدير (Admin)</em>: تحديث مواصفات أو سعر سيارة.",
+                            "<code>DELETE /api/cars/:id</code> — <em>خاص بالمدير (Admin)</em>: حذف سيارة من المعرض.",
+                            "<code>PATCH /api/cars/:id/availability</code> — <em>خاص بالمدير (Admin)</em>: تعديل حالة التوفر (متاحة أو تم بيعها)."
+                        ]
+                    }, {
+                        type: "list",
+                        title: "3. مسارات تجارب القيادة (/api/test-drives):",
+                        items: [
+                            "<code>POST /api/test-drives</code> — <em>محمي للمستخدم</em>: تقديم طلب حجز تجربة قيادة لسيارة.",
+                            "<code>GET /api/test-drives/my</code> — <em>محمي للمستخدم</em>: عرض طلبات تجربة القيادة الخاصة بي.",
+                            "<code>GET /api/test-drives</code> — <em>خاص بالمدير (Admin)</em>: عرض جميع طلبات تجارب القيادة مع بيانات النزلاء والسيارات.",
+                            "<code>PATCH /api/test-drives/:id/status</code> — <em>خاص بالمدير (Admin)</em>: الموافقة على الطلب أو إلغاؤه أو إكماله."
+                        ]
+                    }, {
+                        type: "list",
+                        title: "4. مسارات لوحة تحكم المدير (/api/admin):",
+                        items: [
+                            "<code>GET /api/admin/stats</code> — <em>خاص بالمدير</em>: إحصائيات سريعة (عدد السيارات المتوفرة والمباعة، عدد المستخدمين، والطلبات المعلقة).",
+                            "<code>GET /api/admin/users</code> — <em>خاص بالمدير</em>: استعراض قائمة العملاء المسجلين."
+                        ]
+                    }, {
+                        type: "output",
+                        title: "الهيكل الموصى به للمشروع (MVC):",
+                        content: "تنظيم نظيف ومعياري:",
+                        example: `car-store-api/
+├── src/
+│   ├── config/db.js
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Car.js
+│   │   └── TestDrive.js
+│   ├── controllers/
+│   │   ├── auth.controller.js
+│   │   ├── car.controller.js
+│   │   ├── testDrive.controller.js
+│   │   └── admin.controller.js
+│   ├── routes/
+│   │   ├── auth.routes.js
+│   │   ├── car.routes.js
+│   │   ├── testDrive.routes.js
+│   │   └── admin.routes.js
+│   ├── middlewares/
+│   │   ├── auth.middleware.js
+│   │   └── errorHandler.js
+│   ├── utils/
+│   │   └── asyncHandler.js
+│   └── app.js
+├── .env
+├── .env.example
+├── .gitignore
+├── seed.js
+├── package.json
+└── README.md`
+                    }]
+                }, {
                     type: "learning",
-                    title: "✅ قائمة تحقق قبل التسليم",
+                    title: "✅ قائمة تسليم المهمة",
                     content: [
-                        "signup يستخدم argon2؛ login يستخدم argon2.verify.",
-                        "JWT في كوكي httpOnly؛ logout يمسح الكوكي.",
-                        "profile يرفض بدون توكن صالح.",
-                        "الـ 5 APIs المحمية تعمل حسب الدور؛ user → 403 على admin؛ admin → 200 على الكل.",
-                        "وجود controllers؛ ملفات routes تفوّض فقط للـ controllers.",
-                        "Rate limit يعمل على login المتكرر.",
-                        "جسم غير صالح يعيد 400 من express-validator.",
-                        "middleware XSS مفعّل."
+                        "مستودع GitHub عام يحوي كود المشروع كاملاً.",
+                        "ملف README يشرح كيفية التشغيل والمتغيرات البيئية وتفاصيل المسارات.",
+                        "ملف Postman أو Thunder Client أو لقطات لاختبارات التسجيل وتصفح السيارات وحجز المواعيد وعمليات الإدارة."
                     ]
                 }],
                 timer: {
                     title: "الوقت المتبقي لإكمال المهمة",
-                    message: "أكمل المهمة قبل الموعد النهائي. يُقبل التسليم الرسمي فقط في الساعات الست الأخيرة قبل إغلاق النافذة.",
+                    message: "أكمل المهمة والتسليم قبل انتهاء المهلة المحددة!",
                     days: "أيام", hours: "ساعات", minutes: "دقائق", seconds: "ثواني"
                 },
-                thankYou: "\"شكرًا لجهودك الجادة وتفانيك. نقدر جهودك!\"",
+                thankYou: "\"الترتيب البرمجي الواضح يبني مشاريع ناجحة. بالتوفيق لكم جميعاً!\"",
                 buttonText: "English / العربية",
-                finishDate: "الانتهاء بحلول: 10 يونيو 2026 (التسليم: آخر 6 ساعات)"
+                finishDate: "الانتهاء بحلول: 4 ديسمبر 2026 (23:59:59)"
             }
         };
 
@@ -404,18 +572,25 @@
                 if (section.type === 'requirements') sectionEl.classList.add('requirements');
                 else if (section.type === 'story') sectionEl.classList.add('story-section');
                 else if (section.type === 'note') sectionEl.classList.add('note-section');
+                else if (section.type === 'video') sectionEl.classList.add('video-section');
 
                 const titleEl = document.createElement('h2');
                 titleEl.textContent = section.title;
                 sectionEl.appendChild(titleEl);
 
-                if (section.type === 'story') {
+                if (section.type === 'story' || section.type === 'video') {
                     (section.paragraphs || []).forEach(text => {
                         const p = document.createElement('p');
-                        p.textContent = text;
+                        p.innerHTML = text;
                         p.style.marginBottom = '14px';
                         sectionEl.appendChild(p);
                     });
+                    if (section.videoHtml) {
+                        const videoWrapper = document.createElement('div');
+                        videoWrapper.className = 'video-wrapper';
+                        videoWrapper.innerHTML = section.videoHtml;
+                        sectionEl.appendChild(videoWrapper);
+                    }
                 } else if (section.type === 'idea' || section.type === 'note') {
                     const contentEl = document.createElement('p');
                     contentEl.innerHTML = section.content;
@@ -465,26 +640,33 @@
         }
 
         function startCountdown() {
-            const countDownDate = new Date("Jun 10, 2026 23:59:59").getTime();
-            const countdown = setInterval(() => {
+            const countDownDate = new Date("Dec 4, 2026 23:59:59").getTime();
+            const updateTimer = () => {
                 const distance = countDownDate - Date.now();
                 if (distance < 0) {
-                    clearInterval(countdown);
-                    ['days', 'hours', 'minutes', 'seconds'].forEach(id => document.getElementById(id).textContent = '00');
+                    ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '00');
                     return;
                 }
-                document.getElementById('days').textContent = String(Math.floor(distance / 86400000)).padStart(2, '0');
-                document.getElementById('hours').textContent = String(Math.floor((distance % 86400000) / 3600000)).padStart(2, '0');
-                document.getElementById('minutes').textContent = String(Math.floor((distance % 3600000) / 60000)).padStart(2, '0');
-                document.getElementById('seconds').textContent = String(Math.floor((distance % 60000) / 1000)).padStart(2, '0');
-            }, 1000);
+                const days = Math.floor(distance / 86400000);
+                const hours = Math.floor((distance % 86400000) / 3600000);
+                const minutes = Math.floor((distance % 3600000) / 60000);
+                const seconds = Math.floor((distance % 60000) / 1000);
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            };
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
             renderContent('en');
             startCountdown();
             document.getElementById('languageToggle').addEventListener('click', () => {
-                renderContent(document.body.getAttribute('dir') === 'rtl' ? 'en' : 'ar');
+                const currentLang = document.body.getAttribute('dir') === 'rtl' ? 'ar' : 'en';
+                renderContent(currentLang === 'en' ? 'ar' : 'en');
             });
         });
     </script>

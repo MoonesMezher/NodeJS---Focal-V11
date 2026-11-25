@@ -310,72 +310,57 @@
             }, {
                 number: "20",
                 title: "Implement the system design",
-                topics: "Code",
-                status: "upcoming",
+                topics: "Express Project — Implement the System Design",
+                status: "completed",
                 ideas: [
                     "Express Project — Implement the System Design"
                 ]
             }, {
                 number: "21",
-                title: "Auth 1",
-                topics: "Authentication & Authorization, JWT",
-                status: "not-started",
+                title: "Mongoose Advanced & Auth Fundamentals",
+                topics: "Mongoose (Virtuals, Statics, Methods), Pre & Post Triggers, Auth, JWT, Encryption & Hashing",
+                status: "completed",
                 ideas: [
-                    "Auth Fundamentals",
-                    "JWT Deep Dive",
-                    "Password Security"
+                    "Mongoose (Virtuals, Statics, Methods)",
+                    "Pre & Post Triggers (Middleware)",
+                    "Authentication Fundamentals",
+                    "JWT (JSON Web Tokens)",
+                    "Encryption & Password Hashing"
                 ]
             }, {
                 number: "22",
-                title: "Auth 2",
-                topics: "Auth & Role Middlewares, Cookies, Rate Limiter",
-                status: "not-started",
+                title: "Auth APIs & Middleware",
+                topics: "Signup, Login, Logout, Profile & Update Profile APIs, Auth Middleware",
+                status: "completed",
                 ideas: [
-                    "Auth Middleware",
-                    "Cookie Security",
-                    "Auth Endpoints",
-                    "Security Practices"
+                    "Signup & Login Endpoints",
+                    "Logout & Cookie / Token Handling",
+                    "Profile & Update Profile APIs",
+                    "Auth Middleware (Authentication)"
                 ]
             }, {
                 number: "23",
-                title: "Auth 3",
-                topics: "XSS, Express Validation",
-                status: "not-started",
+                title: "Authorization & Refresh Token",
+                topics: "Authorization (Roles Based), Refresh Token",
+                status: "completed",
                 ideas: [
-                    "Security & Hashing",
-                    "Data Validation",
-                    "Advanced Express"
+                    "Role-Based Access Control (RBAC)",
+                    "Authorization Middleware",
+                    "Refresh Token Pattern",
+                    "Token Lifecycle & Security"
                 ]
             }, {
-                number: "24*",
-                title: "Solve Task 8 (Part 1)",
-                topics: "Solve Task 8 (Part 1)",
-                status: "not-started",
-                ideas: [
-                    "Solve Task 8 (Part 1)"
-                ]
-            }, {
-                number: "25",
-                title: "Auth 4",
-                topics: "Seeds, Refresh Token",
-                status: "not-started",
-                ideas: [
-                    "Security & Hashing",
-                    "Seeds",
-                    "Refresh Token"
-                ]
-            }, {
-                number: "26",
+                number: "24",
                 title: "File Management",
                 topics: "Multer & Cloudinary",
-                status: "not-started",
+                status: "upcoming",
                 ideas: [
                     "File Handling",
                     "Multer",
                     "Cloudinary"
                 ]
             }, {
-                number: "27",
+                number: "25",
                 title: "Deployment",
                 topics: "Serverless Deployment with Render",
                 status: "not-started",
@@ -386,7 +371,7 @@
                     "Production Checklist"
                 ]
             }, {
-                number: "28",
+                number: "26",
                 title: "Intro to Docker",
                 topics: "Docker, Docker Compose, Dockerfile",
                 status: "not-started",
@@ -399,15 +384,7 @@
                     "Benefits & DevOps"
                 ]
             }, {
-                number: "29*",
-                title: "Solve Task 8 (Part 2)",
-                topics: "Solve Task 8 (Part 2)",
-                status: "not-started",
-                ideas: [
-                    "Solve Task 8 (Part 2)"
-                ]
-            }, {
-                number: "30",
+                number: "27",
                 title: "Full stack application demo, Email & Events",
                 topics: "Full stack application demo, Email & Events",
                 status: "not-started",
@@ -417,7 +394,7 @@
                     "Events in Node.js"
                 ]
             }, {
-                number: "31",
+                number: "28",
                 title: "Real-Time Communication in Node.js",
                 topics: "WebSockets & Socket.IO",
                 status: "not-started",
@@ -427,7 +404,7 @@
                     "Implementation"
                 ]
             }, {
-                number: "32",
+                number: "29",
                 title: "Socket.io",
                 topics: "Full Example",
                 status: "not-started",
@@ -435,7 +412,7 @@
                     "Socket.IO Full Example"
                 ]
             }, {
-                number: "33",
+                number: "30",
                 title: "The End",
                 topics: "Next Steps",
                 status: "not-started",
@@ -460,9 +437,9 @@
 
         lectures.forEach(lecture => {
             const lectureNumber = Number.parseInt(lecture.number, 10);
-            lecture.status = lectureNumber <= 19
+            lecture.status = lectureNumber <= 23
                 ? "completed"
-                : lectureNumber === 20
+                : lectureNumber === 24
                     ? "upcoming"
                     : "not-started";
         });
