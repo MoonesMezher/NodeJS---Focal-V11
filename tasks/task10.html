@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 10: Uploads, Docker &amp; Socket.IO Chat</title>
+    <title>Task 10: DropLive — Full-Stack Real-Time Hub</title>
     <link rel="manifest" href="../manifest.json" />
     <link rel="apple-touch-icon" href="../logo.jpg">
     <meta name="apple-mobile-web-app-status-bar" content="#aa7700">
@@ -39,29 +39,40 @@
             margin-bottom: 30px; padding: 20px; background: #f8f9fa;
             border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
+        .story-section { background: #f0f8ff; border-left: 5px solid #3178c6; }
         .requirements { background: #e8f4fc; border-left: 5px solid #3498db; }
         .note-section { background: #fff3cd; border-left: 5px solid #ffc107; }
+        .ai-section { background: #f3e8ff; border-left: 5px solid #8b5cf6; }
         h2 { color: #2c3e50; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #3498db; }
+        .story-section h2 { border-bottom-color: #3178c6; }
         .note-section h2 { border-bottom-color: #ffc107; }
+        .ai-section h2 { border-bottom-color: #8b5cf6; }
         h3 { color: #2980b9; margin: 15px 0; }
         p { margin-bottom: 15px; }
         ul, ol { margin-left: 20px; margin-bottom: 15px; }
         li { margin-bottom: 8px; }
         .output-example {
-            background: #d4edda; border-left: 5px solid #28a745; padding: 15px; border-radius: 5px;
-            margin: 15px 0; font-family: monospace; white-space: pre; overflow: auto;
+            background: #1e293b; color: #f8fafc; border-left: 5px solid #38bdf8; padding: 15px; border-radius: 5px;
+            margin: 15px 0; font-family: 'Consolas', monospace; white-space: pre; overflow: auto;
             direction: ltr !important; text-align: left !important;
         }
         .timer-section {
-            text-align: center; padding: 20px; background: #2c3e50; color: white; margin-top: 30px; border-radius: 10px;
+            text-align: center; padding: 20px; background: #2c3e50; color: white;
+            margin-top: 30px; border-radius: 10px;
         }
         .timer { font-size: 2rem; font-weight: bold; margin: 10px 0; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
         .timer-unit { background: rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 5px; min-width: 80px; }
         .timer-value { font-size: 2.5rem; display: block; }
         .timer-label { font-size: 0.9rem; text-transform: uppercase; display: block; }
         .finish-date { font-size: 1.2rem; margin-top: 10px; }
-        .thank-you { text-align: center; padding: 20px; font-style: italic; color: #6c757d; border-top: 1px solid #dee2e6; margin-top: 30px; }
-        .footer { text-align: center; padding: 20px; background: #2c3e50; color: white; width: 100%; max-width: 1000px; border-radius: 15px; }
+        .thank-you {
+            text-align: center; padding: 20px; font-style: italic; color: #6c757d;
+            border-top: 1px solid #dee2e6; margin-top: 30px;
+        }
+        .footer {
+            text-align: center; padding: 20px; background: #2c3e50; color: white;
+            width: 100%; max-width: 1000px; border-radius: 15px;
+        }
         .footer a { color: #3498db; text-decoration: none; }
         .footer p { padding: 0 !important; margin: 0 !important; }
         @media (max-width: 768px) {
@@ -76,8 +87,8 @@
     <div class="container">
         <a target="_blank" href="https://moonesmezher.com" class="coach">Moones Mezher</a>
         <header>
-            <h1 id="title">Task 10: Uploads, Docker &amp; Socket.IO</h1>
-            <p class="subtitle" id="subtitle">Simple practice: two upload APIs, Docker for Node + MongoDB, and a minimal chat with Socket.IO.</p>
+            <h1 id="title">Task 10: DropLive</h1>
+            <p class="subtitle" id="subtitle">File Management, Selected Integrations, Real-Time WebSockets & Simple AI-Built Frontend — 09/12/2026 to 16/12/2026</p>
             <button class="language-toggle" id="languageToggle">العربية / English</button>
         </header>
 
@@ -91,11 +102,11 @@
                 <div class="timer-unit"><span class="timer-value" id="minutes">00</span><span class="timer-label" id="minutes-label">Minutes</span></div>
                 <div class="timer-unit"><span class="timer-value" id="seconds">00</span><span class="timer-label" id="seconds-label">Seconds</span></div>
             </div>
-            <p class="finish-date" id="finish-date">Finish by: July 4, 2026</p>
-            <p id="timer-message">Complete the task before the deadline!</p>
+            <p class="finish-date" id="finish-date">Finish by: Dec 16, 2026 (23:59:59)</p>
+            <p id="timer-message">Build your backend features, connect your integrations & WebSockets, and vibe-code a clean UI before the deadline!</p>
         </div>
 
-        <div class="thank-you" id="thankYou">"Thank you for your hard work and dedication. Your efforts are appreciated!"</div>
+        <div class="thank-you" id="thankYou">"Combine solid backend engineering with real-time events and smart AI-assisted UI building. Good luck!"</div>
     </div>
 
     <div class="footer">
@@ -106,157 +117,214 @@
     <script>
         const taskData = {
             en: {
-                title: "Task 10: Uploads, Docker & Socket.IO Chat",
-                subtitle: "One small Express app: file upload (local + Cloudinary), Docker setup, and Socket.IO chat events. Keep it simple — no full product.",
+                title: "Task 10: DropLive",
+                subtitle: "File Management, Selected Integrations, Real-Time WebSockets & Simple AI-Built Frontend — 09/12/2026 to 16/12/2026",
                 sections: [{
+                    type: "story",
+                    title: "🚀 Project Concept: DropLive — Real-Time Media & Notification Hub",
+                    paragraphs: [
+                        "<strong>DropLive</strong> is a lightweight, real-time media sharing & activity board where users can upload images/files, receive instant live updates across connected browsers, and trigger third-party service integrations.",
+                        "Your mission in Task 10 is to bring together everything from Lectures 24–27: <strong>File Management</strong> (Multer & Cloudinary), at least one <strong>External Integration</strong> (Resend, Sentry, or Axios + Public API), <strong>Real-Time WebSockets</strong> (Socket.IO), and a <strong>Simple Frontend</strong> generated using a free AI tool (Vibe Coding)."
+                    ]
+                }, {
                     type: "note",
-                    title: "📚 Lecture hints",
-                    content: "Files: <a href=\"../lecture28.html\" target=\"_blank\" rel=\"noopener\">Lecture 28</a> · Docker: <a href=\"../lecture30.html\" target=\"_blank\" rel=\"noopener\">Lecture 30</a> · Socket.IO: <a href=\"../lecture33.html\" target=\"_blank\" rel=\"noopener\">Lecture 33</a>."
+                    title: "💡 Core Pillars Summary",
+                    content: "Your project must clearly demonstrate 4 working parts: <strong>(1) File Upload & Storage</strong>, <strong>(2) Selected Integration</strong>, <strong>(3) Real-Time Socket.IO Events</strong>, and <strong>(4) Simple AI-Built Frontend</strong> connected to your backend."
                 }, {
                     type: "requirements",
-                    title: "📝 Requirements (simple scope)",
+                    title: "📝 Detailed Requirements",
                     content: [{
                         type: "list",
-                        title: "1 — File upload APIs (HTTP):",
+                        title: "1. File Management (Multer + Cloudinary):",
                         items: [
-                            "<code>POST /api/v1/upload/local</code> — use <strong>Multer</strong> to save one file to a local <code>uploads/</code> folder; return filename + URL/path in JSON.",
-                            "<code>POST /api/v1/upload/cloud</code> — upload the same way to <strong>Cloudinary</strong> (multer-storage-cloudinary or Cloudinary SDK); return the cloud URL in JSON.",
-                            "Basic validation: image types only (e.g. jpeg, png, webp), max size (e.g. 5MB).",
-                            "Serve local uploads with <code>express.static</code> if you want a clickable URL."
+                            "Configure <code>multer</code> middleware to accept file uploads (images or documents) with file-type validation (e.g., <code>jpeg/png/webp</code>) and file size limits (e.g., max 5MB).",
+                            "Upload the received file to <strong>Cloudinary</strong> and store the returned <code>secure_url</code> and <code>public_id</code> in MongoDB.",
+                            "Implement a delete endpoint (<code>DELETE /api/items/:id</code>) that removes the record from MongoDB <strong>and</strong> deletes the file from Cloudinary using its <code>public_id</code>.",
+                            "Support updating an item's image/file by replacing the old file on Cloudinary cleanly."
                         ]
                     }, {
                         type: "list",
-                        title: "2 — Docker (Node.js + MongoDB):",
+                        title: "2. Selected Integration (Choose at least 1–2):",
                         items: [
-                            "<strong>Dockerfile</strong> for your Node/Express app (e.g. <code>node:18-alpine</code>, <code>COPY</code>, <code>npm install</code>, <code>CMD</code>).",
-                            "<strong>docker-compose.yml</strong> with at least two services: <code>api</code> (your app) and <code>mongo</code> (official <code>mongo</code> image).",
-                            "Named <strong>volume</strong> for Mongo data so it persists.",
-                            "App connects with <code>MONGODB_URI=mongodb://mongo:27017/yourdb</code> inside Compose.",
-                            "Add <code>.dockerignore</code> (node_modules, .env, uploads if huge).",
-                            "Document: <code>docker compose up --build</code> in README."
+                            "<strong>Option A — Email Integration (Resend):</strong> Send an automated welcome email when a user registers, or send an email notification when a new file/item is uploaded.",
+                            "<strong>Option B — Public API via Axios:</strong> Fetch live data from an external public API (e.g., inspirational quotes, weather, currency rates, or random facts) and expose/attach it in your app.",
+                            "<strong>Option C — Error Monitoring (Sentry):</strong> Configure Sentry in your Express app to automatically capture and report unhandled server errors."
                         ]
                     }, {
                         type: "list",
-                        title: "3 — Socket.IO chat (same server):",
+                        title: "3. Real-Time Communication (WebSocket / Socket.IO):",
                         items: [
-                            "Attach Socket.IO to your HTTP server (<code>http.createServer(app)</code> + <code>new Server(server)</code>).",
-                            "Handle built-in lifecycle: <strong>connection</strong> and <strong>disconnect</strong> (log socket id; on disconnect notify others if you like).",
-                            "Implement <strong>3 custom chat events</strong> (names are yours; example set below):",
-                            "<code>chat:join</code> — client sends <code>{ username }</code>; server acknowledges and broadcasts that user joined.",
-                            "<code>chat:message</code> — client sends <code>{ username, text }</code>; server broadcasts to all (or room) as <code>chat:message</code>.",
-                            "<code>chat:typing</code> — client sends <code>{ username }</code>; server broadcasts typing indicator to others.",
-                            "Test with Socket.IO client in browser console, Postman WebSocket, or a tiny HTML test page."
+                            "Attach <code>socket.io</code> to your HTTP server alongside Express.",
+                            "Track and broadcast the number of <strong>online connected users</strong> (<code>online_users</code> event).",
+                            "Emit real-time events whenever a new file/item is uploaded (<code>item_created</code>) or deleted (<code>item_deleted</code>) so all open tabs update immediately without refreshing.",
+                            "Optional: Add a live activity/notification feed or simple real-time chat/comment event."
+                        ]
+                    }, {
+                        type: "ai",
+                        title: "4. Simple Frontend via Free AI Tool (Vibe Coding):",
+                        items: [
+                            "Use any <strong>free AI tool</strong> of your choice (e.g., <strong>ChatGPT</strong>, <strong>Google Gemini</strong>, <strong>Claude</strong>, <strong>v0.dev</strong>, <strong>Bolt.new</strong>, or <strong>Lovable</strong>) to generate a clean, simple frontend.",
+                            "Keep it simple (single HTML/CSS/JS file served via Express <code>public/</code> or a minimal React page).",
+                            "The UI must allow the user to: <strong>(a)</strong> upload a file with title/description using <code>FormData</code>, <strong>(b)</strong> view all uploaded items in a gallery/feed, <strong>(c)</strong> see real-time updates & online user count via <code>socket.io-client</code>, and <strong>(d)</strong> see the result of your selected integration."
                         ]
                     }, {
                         type: "output",
-                        title: "Socket event map (example):",
-                        content: "You may rename events if documented in README — keep 3 custom + connection + disconnect.",
-                        example: `Server listens:
-  connection          (built-in)
-  disconnect          (built-in)
-  chat:join           → client joins with username
-  chat:message        → send/receive messages
-  chat:typing         → typing indicator
-
-Client emits: chat:join, chat:message, chat:typing
-Server broadcasts: chat:message, chat:typing, user-joined (optional)`
-                    }, {
-                        type: "list",
-                        title: "Submission:",
-                        items: [
-                            "Public GitHub repo + README: env vars (Cloudinary keys, MONGODB_URI), how to run with Docker, how to test uploads and Socket events.",
-                            "Optional: short screen recording or Postman/Socket screenshots."
-                        ]
+                        title: "5. Suggested Project Structure & API Endpoints:",
+                        content: "Organize your backend cleanly using MVC and serve or connect your simple frontend:",
+                        example: `src/
+├── config/
+│   ├── db.js               # MongoDB connection
+│   ├── cloudinary.js       # Cloudinary SDK setup
+│   └── socket.js           # Socket.IO initialization
+├── middlewares/
+│   ├── upload.js           # Multer config & file filter
+│   └── errorHandler.js     # Global error handler (+ Sentry optional)
+├── models/
+│   └── Item.js             # { title, description, fileUrl, publicId, extraData }
+├── controllers/
+│   └── itemController.js   # Upload, get all, delete, emit socket events
+├── routes/
+│   └── itemRoutes.js       # /api/items
+├── services/
+│   └── integrationService.js # Resend email or Axios public API helper
+public/                     # Simple AI-generated frontend (index.html, app.js, style.css)
+└── server.js               # Express + HTTP server + Socket.IO`
                     }]
                 }, {
                     type: "learning",
-                    title: "✅ Quick checklist",
+                    title: "🎯 What You Will Practice",
                     content: [
-                        "Local upload saves file and returns JSON.",
-                        "Cloud upload returns Cloudinary URL.",
-                        "docker compose up starts API + Mongo.",
-                        "Socket: connection, disconnect, and 3 chat events work between two clients."
+                        "Handling multipart/form-data file uploads securely with Multer & Cloudinary.",
+                        "Integrating real-world third-party SDKs and public APIs (Resend, Axios, Sentry).",
+                        "Building bidirectional real-time features with WebSockets & Socket.IO.",
+                        "Connecting an AI-generated frontend (Vibe Coding) to your custom Node.js backend.",
+                        "Configuring CORS and serving static/client files cleanly."
+                    ]
+                }, {
+                    type: "bonus",
+                    title: "⭐ Bonus Challenges (Optional)",
+                    content: [
+                        "Deploy your full-stack app to Render so anyone can test your live uploads & WebSockets.",
+                        "Combine both Resend (email alert) AND Axios (public API data) in the same workflow.",
+                        "Add a live typing or live reaction (like/heart) button synced across all users via Socket.IO."
                     ]
                 }],
                 timer: {
                     title: "Time Remaining to Complete Task",
-                    message: "Complete the task before the deadline. Submissions accepted until the end of Saturday 4 July 2026.",
-                    days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds"
+                    days: "Days",
+                    hours: "Hours",
+                    minutes: "Minutes",
+                    seconds: "Seconds",
+                    message: "Build your backend features, connect your integrations & WebSockets, and vibe-code a clean UI before the deadline!"
                 },
-                thankYou: "\"Thank you for your hard work and dedication. Your efforts are appreciated!\"",
-                buttonText: "العربية / English",
-                finishDate: "Finish by: Saturday 4 July 2026"
+                finishDate: "Finish by: Dec 16, 2026 (23:59:59)",
+                thankYou: "\"Combine solid backend engineering with real-time events and smart AI-assisted UI building. Good luck!\"",
+                buttonText: "العربية / English"
             },
             ar: {
-                title: "المهمة 10: الرفع و Docker و Socket.IO",
-                subtitle: "تطبيق Express صغير: رفع ملف محلي و Cloudinary، إعداد Docker، ودردشة Socket.IO بسيطة.",
+                title: "المهمة 10: DropLive",
+                subtitle: "إدارة الملفات، التكاملات الخارجية، WebSocket بالزمن الحقيقي وواجهة أمامية بسيطة بالذكاء الاصطناعي — من 09/12/2026 حتى 16/12/2026",
                 sections: [{
+                    type: "story",
+                    title: "🚀 فكرة المشروع: DropLive — منصة مشاركة ملفات وإشعارات بالزمن الحقيقي",
+                    paragraphs: [
+                        "<strong>DropLive</strong> هي منصة خفيفة وتفاعلية لمشاركة الصور والملفات بالزمن الحقيقي، حيث يرفع المستخدمون الملفات لتظهر فوراً لدى جميع المتصفحات المتصلة مع تشغيل تكاملات خارجية.",
+                        "مهمتك في Task 10 هي دمج ما تعلمته في المحاضرات 24 إلى 27: <strong>إدارة الملفات</strong> (Multer & Cloudinary)، اختيار <strong>تكامل خارجي</strong> (Resend أو Sentry أو Axios مع Public API)، <strong>الاتصال بالزمن الحقيقي</strong> (WebSocket / Socket.IO)، وبناء <strong>واجهة أمامية بسيطة</strong> باستخدام أداة ذكاء اصطناعي مجانية (Vibe Coding)."
+                    ]
+                }, {
                     type: "note",
-                    title: "📚 تلميحات المحاضرات",
-                    content: "الملفات: <a href=\"../lecture28.html\" target=\"_blank\" rel=\"noopener\">المحاضرة 28</a> · Docker: <a href=\"../lecture30.html\" target=\"_blank\" rel=\"noopener\">المحاضرة 30</a> · Socket.IO: <a href=\"../lecture33.html\" target=\"_blank\" rel=\"noopener\">المحاضرة 33</a>."
+                    title: "💡 ملخص الركائز الأساسية",
+                    content: "يجب أن يحتوي المشروع على 4 أجزاء واضحة وتعمل معاً: <strong>(1) رفع وتخزين الملفات</strong>، <strong>(2) تكامل خارجي مختار</strong>، <strong>(3) أحداث WebSocket بالزمن الحقيقي</strong>، و<strong>(4) واجهة أمامية بسيطة مبنية بأداة AI مجانية</strong>."
                 }, {
                     type: "requirements",
-                    title: "📝 المتطلبات (نطاق بسيط)",
+                    title: "📝 المتطلبات التفصيلية",
                     content: [{
                         type: "list",
-                        title: "1 — APIs رفع الملفات:",
+                        title: "1. إدارة الملفات (Multer + Cloudinary):",
                         items: [
-                            "<code>POST /api/v1/upload/local</code> — <strong>Multer</strong> يحفظ ملفاً في <code>uploads/</code> محلياً؛ JSON يعيد الاسم والمسار/الرابط.",
-                            "<code>POST /api/v1/upload/cloud</code> — رفع إلى <strong>Cloudinary</strong>؛ JSON يعيد رابط السحابة.",
-                            "تحقق أساسي: صور فقط، حد أقصى للحجم (مثلاً 5MB)."
+                            "إعداد middleware لـ <code>multer</code> لاستقبال الملفات مع التحقق من نوع الملف (مثل <code>jpeg/png/webp</code>) والحد الأقصى للحجم (مثلاً 5MB).",
+                            "رفع الملف إلى <strong>Cloudinary</strong> وحفظ كل من <code>secure_url</code> و <code>public_id</code> في MongoDB.",
+                            "إنشاء نقطة نهاية للحذف (<code>DELETE /api/items/:id</code>) تقوم بحذف السجل من قاعدة البيانات <strong>وأيضاً</strong> حذف الملف من Cloudinary عبر <code>public_id</code>.",
+                            "دعم تحديث الملف بحيث يتم حذف الملف القديم من Cloudinary عند رفع ملف جديد."
                         ]
                     }, {
                         type: "list",
-                        title: "2 — Docker (Node.js + MongoDB):",
+                        title: "2. التكامل الخارجي المختار (اختر واحداً أو أكثر):",
                         items: [
-                            "<strong>Dockerfile</strong> لتطبيق Node/Express.",
-                            "<strong>docker-compose.yml</strong> بخدمتين: <code>api</code> و <code>mongo</code>.",
-                            "<strong>volume</strong> اسمي لبيانات Mongo.",
-                            "الاتصال: <code>MONGODB_URI=mongodb://mongo:27017/yourdb</code>.",
-                            "<code>.dockerignore</code> وشرح <code>docker compose up --build</code> في README."
+                            "<strong>الخيار الأول — إرسال البريد الإلكتروني (Resend):</strong> إرسال إيميل ترحيبي عند التسجيل أو إشعار بريدي عند رفع ملف جديد.",
+                            "<strong>الخيار الثاني — Public API عبر Axios:</strong> جلب بيانات حية من API عام (مثل اقتباسات، طقس، أسعار عملات) وعرضها أو إرفاقها في التطبيق.",
+                            "<strong>الخيار الثالث — تتبع الأخطاء (Sentry):</strong> ربط Sentry مع Express لالتقاط أخطاء السيرفر غير المتوقعة وتسجيلها تلقائياً."
                         ]
                     }, {
                         type: "list",
-                        title: "3 — دردشة Socket.IO:",
+                        title: "3. التواصل بالزمن الحقيقي (WebSocket / Socket.IO):",
                         items: [
-                            "ربط Socket.IO بخادم HTTP.",
-                            "<strong>connection</strong> و <strong>disconnect</strong> (مسجّل + إشعار اختياري).",
-                            "<strong>3 أحداث مخصصة</strong> للدردشة، مثلاً:",
-                            "<code>chat:join</code> — <code>{ username }</code>.",
-                            "<code>chat:message</code> — <code>{ username, text }</code> بث للجميع.",
-                            "<code>chat:typing</code> — مؤشر كتابة.",
-                            "اختبار بعميلين (متصفح أو أداة WebSocket)."
+                            "ربط <code>socket.io</code> مع خادم HTTP الخاص بـ Express.",
+                            "تتبع وبث عدد <strong>المستخدمين المتصلين حالياً</strong> (حدث <code>online_users</code>).",
+                            "إرسال حدث مباشر عند رفع ملف جديد (<code>item_created</code>) أو حذفه (<code>item_deleted</code>) لتتحدث الصفحة عند الجميع فوراً بدون إعادة تحميل.",
+                            "اختياري: إضافة شريط إشعارات مباشر أو تعليقات/تفاعلات فورية."
+                        ]
+                    }, {
+                        type: "ai",
+                        title: "4. واجهة أمامية بسيطة باستخدام أداة AI مجانية (Vibe Coding):",
+                        items: [
+                            "استخدم أي <strong>أداة AI مجانية</strong> تختارها (مثل: <strong>ChatGPT</strong>، <strong>Google Gemini</strong>، <strong>Claude</strong>، <strong>v0.dev</strong>، <strong>Bolt.new</strong>، أو <strong>Lovable</strong>) لتوليد واجهة أمامية بسيطة ونظيفة.",
+                            "اجعلها بسيطة (صفحة HTML/CSS/JS واحدة مخدّمة داخل مجلد <code>public/</code> في Express أو صفحة React بسيطة).",
+                            "يجب أن تتيح الواجهة: <strong>(أ)</strong> رفع ملف مع عنوان ووصف باستخدام <code>FormData</code>، <strong>(ب)</strong> عرض العناصر والملفات المرفوعة، <strong>(ج)</strong> رؤية التحديثات الفورية وعدد المتصلين عبر <code>socket.io-client</code>، و<strong>(د)</strong> عرض نتيجة التكامل المختار."
                         ]
                     }, {
                         type: "output",
-                        title: "خريطة الأحداث (مثال):",
-                        content: "يمكنك إعادة التسمية مع توثيق في README.",
-                        example: `connection / disconnect (مدمجان)
-chat:join / chat:message / chat:typing`
-                    }, {
-                        type: "list",
-                        title: "التسليم:",
-                        items: [
-                            "مستودع GitHub عام + README (مفاتيح Cloudinary، Docker، اختبار الرفع و Socket).",
-                        ]
+                        title: "5. هيكلية المشروع المقترحة:",
+                        content: "نظّم مشروعك وفق نمط MVC واربط الواجهة البسيطة معه:",
+                        example: `src/
+├── config/
+│   ├── db.js               # اتصال MongoDB
+│   ├── cloudinary.js       # إعداد Cloudinary SDK
+│   └── socket.js           # تهيئة Socket.IO
+├── middlewares/
+│   ├── upload.js           # إعداد Multer وفلترة الملفات
+│   └── errorHandler.js     # معالج الأخطاء (+ Sentry اختياري)
+├── models/
+│   └── Item.js             # { title, description, fileUrl, publicId, extraData }
+├── controllers/
+│   └── itemController.js   # رفع، جلب، حذف، وإطلاق أحداث Socket
+├── routes/
+│   └── itemRoutes.js       # /api/items
+├── services/
+│   └── integrationService.js # خدمة Resend أو Axios Public API
+public/                     # واجهة بسيطة مولدة بالـ AI (index.html, app.js, style.css)
+└── server.js               # Express + HTTP Server + Socket.IO`
                     }]
                 }, {
                     type: "learning",
-                    title: "✅ قائمة تحقق",
+                    title: "🎯 ماذا ستتعلّم وتطبّق؟",
                     content: [
-                        "الرفع المحلي والسحابي يعملان.",
-                        "docker compose يشغّل API و Mongo.",
-                        "Socket: connection و disconnect و 3 أحداث دردشة بين عميلين."
+                        "التعامل الاحترافي مع رفع الملفات (multipart/form-data) وتخزينها سحابياً عبر Multer و Cloudinary.",
+                        "ربط خدمات وتكاملات خارجية حقيقية (Resend، Axios، Sentry).",
+                        "بناء تحديثات لحظية ثنائية الاتجاه باستخدام WebSockets و Socket.IO.",
+                        "بناء واجهة أمامية بسيطة وسريعة بأسلوب Vibe Coding وربطها مع الـ Backend.",
+                        "ضبط إعدادات CORS وتخديم الملفات الثابتة بشكل سليم."
+                    ]
+                }, {
+                    type: "bonus",
+                    title: "⭐ تحديات إضافية (اختيارية)",
+                    content: [
+                        "نشر المشروع كاملاً على منصة Render ليتمكن الجميع من تجربة الرفع والتحديث اللحظي أونلاين.",
+                        "الجمع بين Resend (إرسال إيميل) و Axios (جلب بيانات من Public API) في نفس التطبيق.",
+                        "إضافة زر إعجاب (Like) أو إشعار كتابة فوري يتزامن لحظياً عبر Socket.IO."
                     ]
                 }],
                 timer: {
-                    title: "الوقت المتبقي لإكمال المهمة",
-                    message: "أكمل المهمة قبل الموعد النهائي — حتى نهاية يوم السبت 4 يوليو 2026.",
-                    days: "أيام", hours: "ساعات", minutes: "دقائق", seconds: "ثواني"
+                    title: "الوقت المتبقي لإتمام المهمة",
+                    days: "أيام",
+                    hours: "ساعات",
+                    minutes: "دقائق",
+                    seconds: "ثواني",
+                    message: "ابنِ ميزات الباك اند، اربط التكاملات والـ WebSocket، وصمم واجهة بسيطة بأداة AI قبل الموعد النهائي!"
                 },
-                thankYou: "\"شكرًا لجهودك الجادة وتفانيك. نقدر جهودك!\"",
-                buttonText: "English / العربية",
-                finishDate: "الانتهاء بحلول: السبت 4 يوليو 2026"
+                finishDate: "ينتهي في: 16 ديسمبر 2026 (23:59:59)",
+                thankYou: "\"ادمج قوة هندسة الـ Backend مع الأحداث اللحظية والذكاء الاصطناعي في بناء الواجهة. بالتوفيق!\"",
+                buttonText: "English / العربية"
             }
         };
 
@@ -280,13 +348,21 @@ chat:join / chat:message / chat:typing`
                 const sectionEl = document.createElement('div');
                 sectionEl.className = 'section';
                 if (section.type === 'requirements') sectionEl.classList.add('requirements');
+                else if (section.type === 'story') sectionEl.classList.add('story-section');
                 else if (section.type === 'note') sectionEl.classList.add('note-section');
 
                 const titleEl = document.createElement('h2');
                 titleEl.textContent = section.title;
                 sectionEl.appendChild(titleEl);
 
-                if (section.type === 'idea' || section.type === 'note') {
+                if (section.type === 'story') {
+                    (section.paragraphs || []).forEach(text => {
+                        const p = document.createElement('p');
+                        p.innerHTML = text;
+                        p.style.marginBottom = '14px';
+                        sectionEl.appendChild(p);
+                    });
+                } else if (section.type === 'idea' || section.type === 'note') {
                     const contentEl = document.createElement('p');
                     contentEl.innerHTML = section.content;
                     sectionEl.appendChild(contentEl);
@@ -295,7 +371,7 @@ chat:join / chat:message / chat:typing`
                         const itemTitle = document.createElement('h3');
                         itemTitle.textContent = item.title;
                         sectionEl.appendChild(itemTitle);
-                        if (item.type === 'list') {
+                        if (item.type === 'list' || item.type === 'ai') {
                             const listEl = document.createElement('ul');
                             item.items.forEach(listItem => {
                                 const li = document.createElement('li');
@@ -313,7 +389,7 @@ chat:join / chat:message / chat:typing`
                             sectionEl.appendChild(exampleEl);
                         }
                     });
-                } else if (section.type === 'learning') {
+                } else if (section.type === 'learning' || section.type === 'bonus') {
                     const listEl = document.createElement('ul');
                     section.content.forEach(item => {
                         const li = document.createElement('li');
@@ -335,26 +411,33 @@ chat:join / chat:message / chat:typing`
         }
 
         function startCountdown() {
-            const countDownDate = new Date("Jul 4, 2026 23:59:59").getTime();
-            const countdown = setInterval(() => {
+            const countDownDate = new Date("Dec 16, 2026 23:59:59").getTime();
+            const updateTimer = () => {
                 const distance = countDownDate - Date.now();
                 if (distance < 0) {
-                    clearInterval(countdown);
-                    ['days', 'hours', 'minutes', 'seconds'].forEach(id => document.getElementById(id).textContent = '00');
+                    ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '00');
                     return;
                 }
-                document.getElementById('days').textContent = String(Math.floor(distance / 86400000)).padStart(2, '0');
-                document.getElementById('hours').textContent = String(Math.floor((distance % 86400000) / 3600000)).padStart(2, '0');
-                document.getElementById('minutes').textContent = String(Math.floor((distance % 3600000) / 60000)).padStart(2, '0');
-                document.getElementById('seconds').textContent = String(Math.floor((distance % 60000) / 1000)).padStart(2, '0');
-            }, 1000);
+                const days = Math.floor(distance / 86400000);
+                const hours = Math.floor((distance % 86400000) / 3600000);
+                const minutes = Math.floor((distance % 3600000) / 60000);
+                const seconds = Math.floor((distance % 60000) / 1000);
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            };
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
             renderContent('en');
             startCountdown();
             document.getElementById('languageToggle').addEventListener('click', () => {
-                renderContent(document.body.getAttribute('dir') === 'rtl' ? 'en' : 'ar');
+                const currentLang = document.body.getAttribute('dir') === 'rtl' ? 'ar' : 'en';
+                renderContent(currentLang === 'en' ? 'ar' : 'en');
             });
         });
     </script>

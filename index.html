@@ -64,362 +64,334 @@
     <script>
         // Same curriculum as V11 — key ideas only (no lecture pages)
         const lectures = [{
-                number: "00",
-                title: "Intro",
-                topics: "Course Topics",
-                status: "completed",
-                ideas: [
-                    "Backend Concepts & API Theory",
-                    "JavaScript Fundamentals",
-                    "Advanced JavaScript",
-                    "TypeScript",
-                    "Git & GitHub",
-                    "Node.js",
-                    "Express.js",
-                    "Databases & MongoDB / Mongoose",
-                    "System Design",
-                    "Authentication & Authorization",
-                    "File Management",
-                    "Deployment & Docker",
-                    "Email, Events & Real-Time (Socket.IO)"
-                ]
-            }, {
-                number: "01",
-                title: "Backend Concepts & API Theory",
-                topics: "What is Backend Development?, Client-Server Architecture, HTTP Protocol, APIs, REST, JSON, Middlewares",
-                status: "completed",
-                ideas: [
-                    "What is Backend?",
-                    "Client-Server Architecture",
-                    "HTTP Protocol",
-                    "What are APIs?",
-                    "APIs & HTTP Methods",
-                    "JSON Format",
-                    "Middlewares",
-                    "API Lifecycle"
-                ]
-            }, {
-                number: "02",
-                title: "JavaScript Fundamentals 1",
-                topics: "Variables, Data Types, Scopes, CamelCase",
-                status: "completed",
-                ideas: [
-                    "Intro to JS",
-                    "Setup Guide",
-                    "VS Code Extensions",
-                    "Variables",
-                    "CamelCase",
-                    "Logging",
-                    "Scopes",
-                    "Data Types",
-                    "Coercion",
-                    "Syntactic Sugar",
-                    "Comments"
-                ]
-            }, {
-                number: "03",
-                title: "JavaScript Fundamentals 2",
-                topics: "Arithmetic, Math, Strings, Conditions, Loops",
-                status: "completed",
-                ideas: [
-                    "Arithmetic",
-                    "Numbers",
-                    "Math Library",
-                    "Strings",
-                    "Truthy / Falsy",
-                    "Conditions in JS",
-                    "Loops"
-                ]
-            }, {
-                number: "04",
-                title: "Advanced JavaScript 1",
-                topics: "Functions, Chaining in JS, Arrays, Mutate & Non-Mutate",
-                status: "completed",
-                ideas: [
-                    "Functions",
-                    "Chaining in JS",
-                    "Arrays",
-                    "Mutate vs Not Mutate"
-                ]
-            }, {
-                number: "05",
-                title: "Advanced JavaScript 2",
-                topics: "Arrays, Objects",
-                status: "completed",
-                ideas: [
-                    "Arrays",
-                    "Objects"
-                ]
-            }, {
-                number: "06",
-                title: "Advanced JavaScript 3",
-                topics: "Timers, OOP, Date Object, Error Handling, Operators",
-                status: "completed",
-                ideas: [
-                    "Timers",
-                    "Date Object",
-                    "Error Handling",
-                    "Operators"
-                ]
-            }, {
-                number: "07",
-                title: "Advanced JavaScript 4",
-                topics: "Regex, Promises, Async/Await, Event Loop",
-                status: "completed",
-                ideas: [
-                    "Regex",
-                    "Promises",
-                    "Asynchronous (Async/Await)",
-                    "Event Loop",
-                ]
-            }, {
-                number: "08",
-                title: "Solve Task 3",
-                topics: "PageFlip Bookstore",
-                status: "completed",
-                isTaskLecture: true,
-                ideas: [
-                    "Solve Task 3 — PageFlip Bookstore"
-                ]
-            }, {
-                number: "09",
-                title: "TypeScript 1",
-                topics: "Destructuring, NPM, Intro to TypeScript",
-                status: "completed",
-                ideas: [
-                    "Destructuring",
-                    "NPM",
-                    "Intro to TypeScript"
-                ]
-            }, {
-                number: "10",
-                title: "TypeScript 2",
-                topics: "Types, Type Alias, Interfaces, Intro to Git & GitHub",
-                status: "completed",
-                ideas: [
-                    "Types",
-                    "Type Alias",
-                    "Interfaces",
-                    "Intro to Git & GitHub"
-                ]
-            }, {
-                number: "11",
-                title: "Git & GitHub",
-                topics: "Git Commands, Branching, README & Markdown, Gitignore, Git Workflow",
-                status: "completed",
-                ideas: [
-                    "Git Commands",
-                    "Branching",
-                    "README & Markdown",
-                    "Gitignore",
-                    "Git Workflow"
-                ]
-            }, {
-                number: "12",
-                title: "NodeJS",
-                topics: "NodeJS, Modules, OS Module, FS Module, HTTP Module, Intro to Express",
-                status: "completed",
-                ideas: [
-                    "NodeJS",
-                    "Modules",
-                    "OS Module",
-                    "FS Module",
-                    "HTTP Module",
-                    "Intro to Express"
-                ]
-            }, {
-                number: "13",
-                title: "Solve Task 5",
-                topics: "ShelfStack",
-                status: "completed",
-                isTaskLecture: true,
-                ideas: [
-                    "Solve Task 5 — ShelfStack"
-                ]
-            }, {
-                number: "14",
-                title: "ExpressJS 2",
-                topics: "ExpressJS + CRUD + MVC Structure",
-                status: "completed",
-                ideas: [
-                    "ExpressJS",
-                    "CRUD Operations",
-                    "MVC Structure",
-                    "Request & Response Objects",
-                    "Middleware Concepts"
-                ]
-            }, {
-                number: "15",
-                title: "ExpressJS 3",
-                topics: "Express, Dotenv, Morgan, Project",
-                status: "completed",
-                ideas: [
-                    "Express",
-                    "Dotenv",
-                    "Morgan",
-                    "Project Structure & Organization",
-                    "MVC Architecture"
-                ]
-            }, {
-                number: "16",
-                title: "Databases",
-                topics: "Databases, MongoDB, Mongoose",
-                status: "completed",
-                ideas: [
-                    "SQL vs NoSQL",
-                    "MongoDB",
-                    "MongoDB Setup & Mongoose",
-                    "MongoDB Compass",
-                    "Mongoose Basics",
-                    "Mongoose Schemas",
-                    "Mongoose CRUD"
-                ]
-            }, {
-                number: "17",
-                title: "Mongoose",
-                topics: "Mongoose, Schemas, Models, CRUD Operations, Queries",
-                status: "completed",
-                ideas: [
-                    "Mongoose Setup & Connection",
-                    "Mongoose Schemas & Models",
-                    "Mongoose CRUD Operations",
-                    "Queries & Validation"
-                ]
-            }, {
-                number: "18",
-                title: "Error Handling & Async Handler",
-                topics: "Error Handling, Async Handler, NotFound & Global Error Middlewares",
-                status: "completed",
-                ideas: [
-                    "Error Handling in Express",
-                    "Async Handler Middleware",
-                    "404 Not Found Middleware",
-                    "Global Error Handler Middleware"
-                ]
-            }, {
-                number: "19",
-                title: "System Design",
-                topics: "System Design, Database Design, Collections & Relationships",
-                status: "completed",
-                ideas: [
-                    "System Design Principles",
-                    "Database Design",
-                    "Collections, Documents & References",
-                    "Translating Requirements into Schema"
-                ]
-            }, {
-                number: "20",
-                title: "Implement the system design",
-                topics: "Express Project — Implement the System Design",
-                status: "completed",
-                ideas: [
-                    "Express Project — Implement the System Design"
-                ]
-            }, {
-                number: "21",
-                title: "Mongoose Advanced & Auth Fundamentals",
-                topics: "Mongoose (Virtuals, Statics, Methods), Pre & Post Triggers, Auth, JWT, Encryption & Hashing",
-                status: "completed",
-                ideas: [
-                    "Mongoose (Virtuals, Statics, Methods)",
-                    "Pre & Post Triggers (Middleware)",
-                    "Authentication Fundamentals",
-                    "JWT (JSON Web Tokens)",
-                    "Encryption & Password Hashing"
-                ]
-            }, {
-                number: "22",
-                title: "Auth APIs & Middleware",
-                topics: "Signup, Login, Logout, Profile & Update Profile APIs, Auth Middleware",
-                status: "completed",
-                ideas: [
-                    "Signup & Login Endpoints",
-                    "Logout & Cookie / Token Handling",
-                    "Profile & Update Profile APIs",
-                    "Auth Middleware (Authentication)"
-                ]
-            }, {
-                number: "23",
-                title: "Authorization & Refresh Token",
-                topics: "Authorization (Roles Based), Refresh Token",
-                status: "completed",
-                ideas: [
-                    "Role-Based Access Control (RBAC)",
-                    "Authorization Middleware",
-                    "Refresh Token Pattern",
-                    "Token Lifecycle & Security"
-                ]
-            }, {
-                number: "24",
-                title: "File Management",
-                topics: "Multer & Cloudinary",
-                status: "upcoming",
-                ideas: [
-                    "File Handling",
-                    "Multer",
-                    "Cloudinary"
-                ]
-            }, {
-                number: "25",
-                title: "Deployment",
-                topics: "Serverless Deployment with Render",
-                status: "not-started",
-                ideas: [
-                    "Dev vs Production",
-                    "Render Deployment",
-                    "MongoDB Atlas",
-                    "Production Checklist"
-                ]
-            }, {
-                number: "26",
-                title: "Intro to Docker",
-                topics: "Docker, Docker Compose, Dockerfile",
-                status: "not-started",
-                ideas: [
-                    "The Problem",
-                    "Containers vs VMs",
-                    "Core Components",
-                    "Volumes & Compose",
-                    "Workflow & Commands",
-                    "Benefits & DevOps"
-                ]
-            }, {
-                number: "27",
-                title: "Full stack application demo, Email & Events",
-                topics: "Full stack application demo, Email & Events",
-                status: "not-started",
-                ideas: [
-                    "Full Stack Application Demo",
-                    "Email",
-                    "Events in Node.js"
-                ]
-            }, {
-                number: "28",
-                title: "Real-Time Communication in Node.js",
-                topics: "WebSockets & Socket.IO",
-                status: "not-started",
-                ideas: [
-                    "Events in Node.js",
-                    "WebSockets & Socket.IO",
-                    "Implementation"
-                ]
-            }, {
-                number: "29",
-                title: "Socket.io",
-                topics: "Full Example",
-                status: "not-started",
-                ideas: [
-                    "Socket.IO Full Example"
-                ]
-            }, {
-                number: "30",
-                title: "The End",
-                topics: "Next Steps",
-                status: "not-started",
-                ideas: [
-                    "Next Steps"
-                ]
-            }
+            number: "00",
+            title: "Intro",
+            topics: "Course Topics",
+            status: "completed",
+            ideas: [
+                "Backend Concepts & API Theory",
+                "JavaScript Fundamentals",
+                "Advanced JavaScript",
+                "TypeScript",
+                "Git & GitHub",
+                "Node.js",
+                "Express.js",
+                "Databases & MongoDB / Mongoose",
+                "System Design",
+                "Authentication & Authorization",
+                "File Management",
+                "Deployment & Docker",
+                "Email, Events & Real-Time (Socket.IO)"
+            ]
+        }, {
+            number: "01",
+            title: "Backend Concepts & API Theory",
+            topics: "What is Backend Development?, Client-Server Architecture, HTTP Protocol, APIs, REST, JSON, Middlewares",
+            status: "completed",
+            ideas: [
+                "What is Backend?",
+                "Client-Server Architecture",
+                "HTTP Protocol",
+                "What are APIs?",
+                "APIs & HTTP Methods",
+                "JSON Format",
+                "Middlewares",
+                "API Lifecycle"
+            ]
+        }, {
+            number: "02",
+            title: "JavaScript Fundamentals 1",
+            topics: "Variables, Data Types, Scopes, CamelCase",
+            status: "completed",
+            ideas: [
+                "Intro to JS",
+                "Setup Guide",
+                "VS Code Extensions",
+                "Variables",
+                "CamelCase",
+                "Logging",
+                "Scopes",
+                "Data Types",
+                "Coercion",
+                "Syntactic Sugar",
+                "Comments"
+            ]
+        }, {
+            number: "03",
+            title: "JavaScript Fundamentals 2",
+            topics: "Arithmetic, Math, Strings, Conditions, Loops",
+            status: "completed",
+            ideas: [
+                "Arithmetic",
+                "Numbers",
+                "Math Library",
+                "Strings",
+                "Truthy / Falsy",
+                "Conditions in JS",
+                "Loops"
+            ]
+        }, {
+            number: "04",
+            title: "Advanced JavaScript 1",
+            topics: "Functions, Chaining in JS, Arrays, Mutate & Non-Mutate",
+            status: "completed",
+            ideas: [
+                "Functions",
+                "Chaining in JS",
+                "Arrays",
+                "Mutate vs Not Mutate"
+            ]
+        }, {
+            number: "05",
+            title: "Advanced JavaScript 2",
+            topics: "Arrays, Objects",
+            status: "completed",
+            ideas: [
+                "Arrays",
+                "Objects"
+            ]
+        }, {
+            number: "06",
+            title: "Advanced JavaScript 3",
+            topics: "Timers, OOP, Date Object, Error Handling, Operators",
+            status: "completed",
+            ideas: [
+                "Timers",
+                "Date Object",
+                "Error Handling",
+                "Operators"
+            ]
+        }, {
+            number: "07",
+            title: "Advanced JavaScript 4",
+            topics: "Regex, Promises, Async/Await, Event Loop",
+            status: "completed",
+            ideas: [
+                "Regex",
+                "Promises",
+                "Asynchronous (Async/Await)",
+                "Event Loop",
+            ]
+        }, {
+            number: "08",
+            title: "Solve Task 3",
+            topics: "PageFlip Bookstore",
+            status: "completed",
+            isTaskLecture: true,
+            ideas: [
+                "Solve Task 3 — PageFlip Bookstore"
+            ]
+        }, {
+            number: "09",
+            title: "TypeScript 1",
+            topics: "Destructuring, NPM, Intro to TypeScript",
+            status: "completed",
+            ideas: [
+                "Destructuring",
+                "NPM",
+                "Intro to TypeScript"
+            ]
+        }, {
+            number: "10",
+            title: "TypeScript 2",
+            topics: "Types, Type Alias, Interfaces, Intro to Git & GitHub",
+            status: "completed",
+            ideas: [
+                "Types",
+                "Type Alias",
+                "Interfaces",
+                "Intro to Git & GitHub"
+            ]
+        }, {
+            number: "11",
+            title: "Git & GitHub",
+            topics: "Git Commands, Branching, README & Markdown, Gitignore, Git Workflow",
+            status: "completed",
+            ideas: [
+                "Git Commands",
+                "Branching",
+                "README & Markdown",
+                "Gitignore",
+                "Git Workflow"
+            ]
+        }, {
+            number: "12",
+            title: "NodeJS",
+            topics: "NodeJS, Modules, OS Module, FS Module, HTTP Module, Intro to Express",
+            status: "completed",
+            ideas: [
+                "NodeJS",
+                "Modules",
+                "OS Module",
+                "FS Module",
+                "HTTP Module",
+                "Intro to Express"
+            ]
+        }, {
+            number: "13",
+            title: "Solve Task 5",
+            topics: "ShelfStack",
+            status: "completed",
+            isTaskLecture: true,
+            ideas: [
+                "Solve Task 5 — ShelfStack"
+            ]
+        }, {
+            number: "14",
+            title: "ExpressJS 2",
+            topics: "ExpressJS + CRUD + MVC Structure",
+            status: "completed",
+            ideas: [
+                "ExpressJS",
+                "CRUD Operations",
+                "MVC Structure",
+                "Request & Response Objects",
+                "Middleware Concepts"
+            ]
+        }, {
+            number: "15",
+            title: "ExpressJS 3",
+            topics: "Express, Dotenv, Morgan, Project",
+            status: "completed",
+            ideas: [
+                "Express",
+                "Dotenv",
+                "Morgan",
+                "Project Structure & Organization",
+                "MVC Architecture"
+            ]
+        }, {
+            number: "16",
+            title: "Databases",
+            topics: "Databases, MongoDB, Mongoose",
+            status: "completed",
+            ideas: [
+                "SQL vs NoSQL",
+                "MongoDB",
+                "MongoDB Setup & Mongoose",
+                "MongoDB Compass",
+                "Mongoose Basics",
+                "Mongoose Schemas",
+                "Mongoose CRUD"
+            ]
+        }, {
+            number: "17",
+            title: "Mongoose",
+            topics: "Mongoose, Schemas, Models, CRUD Operations, Queries",
+            status: "completed",
+            ideas: [
+                "Mongoose Setup & Connection",
+                "Mongoose Schemas & Models",
+                "Mongoose CRUD Operations",
+                "Queries & Validation"
+            ]
+        }, {
+            number: "18",
+            title: "Error Handling & Async Handler",
+            topics: "Error Handling, Async Handler, NotFound & Global Error Middlewares",
+            status: "completed",
+            ideas: [
+                "Error Handling in Express",
+                "Async Handler Middleware",
+                "404 Not Found Middleware",
+                "Global Error Handler Middleware"
+            ]
+        }, {
+            number: "19",
+            title: "System Design",
+            topics: "System Design, Database Design, Collections & Relationships",
+            status: "completed",
+            ideas: [
+                "System Design Principles",
+                "Database Design",
+                "Collections, Documents & References",
+                "Translating Requirements into Schema"
+            ]
+        }, {
+            number: "20",
+            title: "Implement the system design",
+            topics: "Express Project — Implement the System Design",
+            status: "completed",
+            ideas: [
+                "Express Project — Implement the System Design"
+            ]
+        }, {
+            number: "21",
+            title: "Mongoose Advanced & Auth Fundamentals",
+            topics: "Mongoose (Virtuals, Statics, Methods), Pre & Post Triggers, Auth, JWT, Encryption & Hashing",
+            status: "completed",
+            ideas: [
+                "Mongoose (Virtuals, Statics, Methods)",
+                "Pre & Post Triggers (Middleware)",
+                "Authentication Fundamentals",
+                "JWT (JSON Web Tokens)",
+                "Encryption & Password Hashing"
+            ]
+        }, {
+            number: "22",
+            title: "Auth APIs & Middleware",
+            topics: "Signup, Login, Logout, Profile & Update Profile APIs, Auth Middleware",
+            status: "completed",
+            ideas: [
+                "Signup & Login Endpoints",
+                "Logout & Cookie / Token Handling",
+                "Profile & Update Profile APIs",
+                "Auth Middleware (Authentication)"
+            ]
+        }, {
+            number: "23",
+            title: "Authorization & Refresh Token",
+            topics: "Authorization (Roles Based), Refresh Token",
+            status: "completed",
+            ideas: [
+                "Role-Based Access Control (RBAC)",
+                "Authorization Middleware",
+                "Refresh Token Pattern",
+                "Token Lifecycle & Security"
+            ]
+        }, {
+            number: "24",
+            title: "File Management",
+            topics: "Multer & Cloudinary",
+            status: "completed",
+            ideas: [
+                "File Handling",
+                "Multer",
+                "Cloudinary"
+            ]
+        }, {
+            number: "25",
+            title: "Integrations, Public APIs & Deployment",
+            topics: "Integration (Emails: Resend, Sentry, Axios), Public APIs, Deployment (Render)",
+            status: "completed",
+            ideas: [
+                "Email Integration (Resend)",
+                "Error Monitoring (Sentry)",
+                "HTTP Client (Axios) & Public APIs",
+                "Deployment on Render"
+            ]
+        }, {
+            number: "26",
+            title: "Event-Driven, WebSocket & Socket.IO",
+            topics: "Event-Driven Architecture, WebSockets, Socket.IO",
+            status: "completed",
+            ideas: [
+                "Event-Driven Architecture",
+                "WebSockets Fundamentals",
+                "Socket.IO Setup & Events",
+                "Broadcasting & Rooms"
+            ]
+        }, {
+            number: "27",
+            title: "Real-Time Example, AI & Vibe Coding",
+            topics: "Real Example (WebSocket), AI, Vibe Coding",
+            status: "completed",
+            ideas: [
+                "Real-Time WebSocket Project Example",
+                "AI Tools in Development",
+                "Vibe Coding Workflow"
+            ]
+        },
         ];
 
         const interactiveSessions = {
@@ -437,9 +409,9 @@
 
         lectures.forEach(lecture => {
             const lectureNumber = Number.parseInt(lecture.number, 10);
-            lecture.status = lectureNumber <= 23
+            lecture.status = lectureNumber <= 27
                 ? "completed"
-                : lectureNumber === 24
+                : lectureNumber === 28
                     ? "upcoming"
                     : "not-started";
         });
@@ -561,7 +533,7 @@
 
         generateLectureRows(getVisibleLectures());
 
-        document.getElementById('searchInput').addEventListener('keyup', function() {
+        document.getElementById('searchInput').addEventListener('keyup', function () {
             const searchText = this.value.toLowerCase();
             const filteredLectures = getVisibleLectures().filter(lecture => {
                 return lecture.title.toLowerCase().includes(searchText) ||
@@ -573,10 +545,10 @@
         });
 
         modalClose.addEventListener('click', closeIdeasModal);
-        modal.addEventListener('click', function(e) {
+        modal.addEventListener('click', function (e) {
             if (e.target === modal) closeIdeasModal();
         });
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && !modal.hidden) closeIdeasModal();
         });
     </script>
